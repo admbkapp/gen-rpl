@@ -3644,16 +3644,15 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
           <div class="doc-title-sub" style="font-size:10.5pt; font-weight:bold; margin-top:6px;">
             PENDEKATAN PEMBELAJARAN MENDALAM (DEEP LEARNING) &mdash; KURIKULUM MERDEKA
           </div>
-          <div style="font-size:10pt; margin-top:4px;">Tahun Pelajaran: ${escapeHtml(schoolData.tahun || "2026/2027")}</div>
         </div>
 
         <!-- TABEL IDENTITAS LAYANAN -->
         <table class="rpl-bordered-table" style="margin-bottom:14px;">
           <tr>
-            <td style="width:24%; font-weight:bold; background:#f3f4f6; padding:5px 8px;">Satuan Pendidikan</td>
-            <td style="width:26%; padding:5px 8px;">${escapeHtml(schoolData.namaSekolah)}</td>
-            <td style="width:24%; font-weight:bold; background:#f3f4f6; padding:5px 8px;">Jenjang / Kelas / Fase</td>
-            <td style="width:26%; padding:5px 8px;">${escapeHtml(ctx.jenjang)} / ${escapeHtml(ctx.kelas)}</td>
+            <td style="width:22%; font-weight:bold; background:#f3f4f6; padding:5px 8px;">Satuan Pendidikan</td>
+            <td style="width:28%; padding:5px 8px;">${escapeHtml(schoolData.namaSekolah)}</td>
+            <td style="width:22%; font-weight:bold; background:#f3f4f6; padding:5px 8px;">Jenjang / Kelas / Fase</td>
+            <td style="width:28%; padding:5px 8px;">${escapeHtml(ctx.jenjang)} / ${escapeHtml(ctx.kelas)}</td>
           </tr>
           <tr>
             <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Komponen Layanan</td>
@@ -3668,6 +3667,12 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
             <td style="padding:5px 8px;">${escapeHtml(ctx.fungsi)}</td>
           </tr>
           <tr>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Tahun Pelajaran</td>
+            <td style="padding:5px 8px;">${escapeHtml(splitTahunSemester(schoolData.tahun).tahun)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Semester</td>
+            <td style="padding:5px 8px;">${escapeHtml(splitTahunSemester(schoolData.tahun).semester)}</td>
+          </tr>
+          <tr>
             <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Alokasi Waktu</td>
             <td style="padding:5px 8px;">${escapeHtml(ctx.waktu)}</td>
             <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Pertemuan ke-</td>
@@ -3675,11 +3680,9 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
           </tr>
           <tr>
             <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Aspek Perkembangan (SKKPD)</td>
-            <td colspan="3" style="padding:5px 8px;">${escapeHtml(ctx.aspek)}</td>
-          </tr>
-          <tr>
+            <td style="padding:5px 8px;">${escapeHtml(ctx.aspek)}</td>
             <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Tema Layanan</td>
-            <td colspan="3" style="padding:5px 8px;">${escapeHtml(ctx.tema)}</td>
+            <td style="padding:5px 8px;">${escapeHtml(ctx.tema)}</td>
           </tr>
           <tr>
             <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Topik / Judul Layanan</td>
@@ -4039,11 +4042,8 @@ ${buildKopSuratHtmlForWord()}
 <p style="text-align:center; font-size:13pt; font-weight:bold; text-decoration:underline; margin:8px 0 2px 0; line-height:1.3;">
   RENCANA PELAKSANAAN LAYANAN (RPL)<br>BIMBINGAN DAN KONSELING
 </p>
-<p style="text-align:center; font-size:10.5pt; font-weight:bold; margin:2px 0;">
+<p style="text-align:center; font-size:10.5pt; font-weight:bold; margin:2px 0 12px 0;">
   PENDEKATAN PEMBELAJARAN MENDALAM (DEEP LEARNING) &mdash; KURIKULUM MERDEKA
-</p>
-<p style="text-align:center; font-size:10pt; margin:2px 0 12px 0;">
-  Tahun Pelajaran: ${escapeHtml(schoolData.tahun || "2026/2027")}
 </p>
 
 <!-- ============ TABEL IDENTITAS ============ -->
@@ -4067,18 +4067,22 @@ ${buildKopSuratHtmlForWord()}
     <td${TD_VALUE}>${escapeHtml(ctx.fungsi)}</td>
   </tr>
   <tr>
+    <td${TD_LABEL}>Tahun Pelajaran</td>
+    <td${TD_VALUE}>${escapeHtml(splitTahunSemester(schoolData.tahun).tahun)}</td>
+    <td${TD_LABEL}>Semester</td>
+    <td${TD_VALUE}>${escapeHtml(splitTahunSemester(schoolData.tahun).semester)}</td>
+  </tr>
+  <tr>
     <td${TD_LABEL}>Alokasi Waktu</td>
     <td${TD_VALUE}>${escapeHtml(ctx.waktu)}</td>
     <td${TD_LABEL}>Pertemuan ke-</td>
     <td${TD_VALUE}>1 (satu) dari ... pertemuan RPL</td>
   </tr>
   <tr>
-    <td${TD_LABEL}>Aspek Perkembangan (SKKPD)</td>
-    <td${TD_VALUE_WIDE}>${escapeHtml(ctx.aspek)}</td>
-  </tr>
-  <tr>
+    <td${TD_LABEL}>Aspek Perkembangan</td>
+    <td${TD_VALUE}>${escapeHtml(ctx.aspek)}</td>
     <td${TD_LABEL}>Tema Layanan</td>
-    <td${TD_VALUE_WIDE}>${escapeHtml(ctx.tema)}</td>
+    <td${TD_VALUE}>${escapeHtml(ctx.tema)}</td>
   </tr>
   <tr>
     <td${TD_LABEL}>Topik / Judul Layanan</td>
@@ -4158,14 +4162,14 @@ ${buildKopSuratHtmlForWord()}
 ${buildTandaTanganHtmlForWord()}
 
 <!-- ============ LAMPIRAN 1 ============ -->
-<div class="page-break"></div>
-<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 8px 0;">LAMPIRAN 1: URAIAN MATERI LAYANAN</p>
+<br clear="all" style="page-break-before:always; mso-special-character:line-break; mso-page-break-before:always;">
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 8px 0; page-break-before:always; mso-page-break-before:always;">LAMPIRAN 1: URAIAN MATERI LAYANAN</p>
 <p style="font-weight:bold; background-color:#F3F4F6; padding:5px 8px; border-left:3px solid #6366F1; margin:0 0 8px 0;">Topik / Judul: ${escapeHtml(ctx.judul)}</p>
 ${materiPara(materi)}
 
 <!-- ============ LAMPIRAN 2 ============ -->
-<div class="page-break"></div>
-<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0;">LAMPIRAN 2: INSTRUMEN ASESMEN LAYANAN</p>
+<br clear="all" style="page-break-before:always; mso-special-character:line-break; mso-page-break-before:always;">
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0; page-break-before:always; mso-page-break-before:always;">LAMPIRAN 2: INSTRUMEN ASESMEN LAYANAN</p>
 
 <p style="font-weight:bold; background-color:#E5E7EB; border:1px solid #000; padding:6px 10px; margin:8px 0 0 0;">A. INSTRUMEN ASESMEN AWAL (DIAGNOSTIK)</p>
 <div style="border:1px solid #000; border-top:none; padding:10px 12px; margin-bottom:14px;">
@@ -4183,15 +4187,15 @@ ${materiPara(materi)}
 </div>
 
 <!-- ============ LAMPIRAN 3 ============ -->
-<div class="page-break"></div>
-<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0;">LAMPIRAN 3: LEMBAR KERJA PESERTA DIDIK (LKPD)</p>
+<br clear="all" style="page-break-before:always; mso-special-character:line-break; mso-page-break-before:always;">
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0; page-break-before:always; mso-page-break-before:always;">LAMPIRAN 3: LEMBAR KERJA PESERTA DIDIK (LKPD)</p>
 <div style="border:1.5px solid #000; padding:12px 14px;">
   ${soalPara(lkpd, { answerLines: 4 })}
 </div>
 
 <!-- ============ LAMPIRAN 4 ============ -->
-<div class="page-break"></div>
-<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0;">LAMPIRAN 4: KUNCI JAWABAN &amp; PEDOMAN PENSKORAN</p>
+<br clear="all" style="page-break-before:always; mso-special-character:line-break; mso-page-break-before:always;">
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0; page-break-before:always; mso-page-break-before:always;">LAMPIRAN 4: KUNCI JAWABAN &amp; PEDOMAN PENSKORAN</p>
 <div style="border:1.5px solid #000; padding:12px 14px;">
   ${soalPara(kunciJawaban, { withAnswerSpace: false })}
 </div>
@@ -4210,6 +4214,16 @@ ${buildTandaTanganHtmlForWord()}
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       showToast("File Microsoft Word (.doc) rapih & siap cetak berhasil diunduh!");
+    }
+
+    // Helper: pecah field "tahun" (format "2026/2027 - Semester Ganjil") menjadi
+    // { tahun: "2026/2027", semester: "Semester Ganjil" } untuk ditampilkan terpisah di tabel.
+    function splitTahunSemester(rawTahun) {
+      const fallback = { tahun: rawTahun || "-", semester: "-" };
+      if (!rawTahun) return fallback;
+      const parts = String(rawTahun).split(/\s*[-–—]\s*/);
+      if (parts.length === 1) return { tahun: parts[0].trim(), semester: "-" };
+      return { tahun: parts[0].trim(), semester: parts.slice(1).join(" - ").trim() };
     }
 
     // Helper khusus Word untuk kop surat — pakai inline style penuh
