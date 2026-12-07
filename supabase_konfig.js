@@ -6,7 +6,7 @@
 const RPL_BK_CONFIG = {
   supabaseUrl: "https://wovgnnhapdukcxffyddk.supabase.co",
   supabasePublishableKey: "sb_publishable_ZPHAzPx_Oa6muhtEHBw5rQ_gXCEajU0",
-  geminiApiKey: "AQ.Ab8RN6LHmBmfovcnvWIBHH2XuYrX-nHhfjNqzXjqJYnhoMQujA"
+  geminiApiKey: "AQ.Ab8RN6KgEBm-PSM8apnoDdX6-zZGfh20D1jhothtP5jRP4M4-Q"
 };
 
 /**
