@@ -192,7 +192,7 @@
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Username Akun</label>
           <div class="relative">
             <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input type="text" id="login-username" required autocomplete="username" placeholder="Contoh: gurubk01 atau superadmin" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <input type="text" id="login-username" required autocomplete="username" placeholder="Username" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none" />
           </div>
         </div>
 
@@ -2746,9 +2746,10 @@
     async function callGeminiJson(promptText, responseSchemaObj) {
       const activeKey = getActiveGeminiApiKey();
       if (!activeKey) {
-        throw new Error("Gemini API Key belum diisi. Silakan masukkan API Key di menu Konfigurasi API (Halaman Login) atau gunakan template bawaan.");
+        throw new Error("Gemini API Key belum diatur oleh Superadmin.");
       }
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${activeKey}`;
+
+      const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash"];
       const payload = {
         contents: [{ parts: [{ text: promptText }] }],
         generationConfig: {
@@ -2757,24 +2758,54 @@
         }
       };
 
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const result = await response.json();
-          const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText) throw new Error("Respons AI kosong");
-          return JSON.parse(rawText);
-        } catch (err) {
-          if (attempt === delays.length) throw err;
-          await new Promise((r) => setTimeout(r, delays[attempt]));
+      let lastErrorMessage = "Gagal terhubung ke layanan Gemini AI.";
+
+      for (const modelName of modelsToTry) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
+        const delays = [800, 1600];
+
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const response = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+              let apiErrDetail = `HTTP ${response.status}`;
+              try {
+                const errJson = await response.json();
+                if (errJson?.error?.message) {
+                  apiErrDetail = errJson.error.message;
+                }
+              } catch (_) {}
+
+              // Jika API Key ditolak (400/401/403), langsung lempar pesan spesifik tanpa perlu retry berulang
+              if (response.status === 400 || response.status === 401 || response.status === 403) {
+                throw new Error(`API Key ditolak (${apiErrDetail}). Pastikan menggunakan Gemini API Key dari Google AI Studio (format AIzaSy...).`);
+              }
+              throw new Error(apiErrDetail);
+            }
+
+            const result = await response.json();
+            const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawText) throw new Error("Respons AI kosong");
+
+            const cleanedJson = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+            return JSON.parse(cleanedJson);
+          } catch (err) {
+            lastErrorMessage = err.message || lastErrorMessage;
+            if (lastErrorMessage.includes("API Key ditolak")) {
+              throw err;
+            }
+            if (attempt === delays.length) break;
+            await new Promise((r) => setTimeout(r, delays[attempt]));
+          }
         }
       }
+
+      throw new Error(lastErrorMessage);
     }
 
     function showAiLoading(show, title = "", desc = "") {
