@@ -620,10 +620,6 @@
             <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">Langkah 2: CL, ATL, Tujuan (KKO Bloom) & Deep Learning</h2>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Menggunakan Kata Kerja Operasional (KKO) Taksonomi Bloom sesuai fase <span id="badge-jenjang-step2" class="font-bold text-indigo-600 dark:text-indigo-400"></span>.</p>
           </div>
-          <button id="btn-ai-step2" onclick="generateStep2WithAI()" class="w-full md:w-auto justify-center bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>Sempurnakan via Gemini AI</span>
-          </button>
         </div>
 
         <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3.5 text-xs text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -754,10 +750,6 @@
             <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">Langkah 3: Sintaks Kegiatan Layanan & Uraian Materi</h2>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Mengintegrasikan tahapan BK (Awal, Inti, Penutup) dengan Pengalaman Belajar Deep Learning (Memahami, Mengaplikasi, Merefleksi).</p>
           </div>
-          <button id="btn-ai-step3" onclick="generateStep3WithAI()" class="w-full md:w-auto justify-center bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>Generate Materi & Sintaks (Gemini AI)</span>
-          </button>
         </div>
 
         <div class="space-y-1.5">
@@ -808,10 +800,6 @@
             <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">Langkah 4: Konfigurasi Asesmen & LKPD Lampiran</h2>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Pilih 2 model bentuk soal asesmen beserta jumlah butirnya. Seluruh asesmen, LKPD, dan kunci jawaban otomatis masuk ke Lampiran.</p>
           </div>
-          <button id="btn-ai-step4" onclick="generateStep4WithAI()" class="w-full md:w-auto justify-center bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>Buat Soal & LKPD (Gemini AI)</span>
-          </button>
         </div>
 
         <div class="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-4">
@@ -1080,28 +1068,8 @@
               <input type="password" id="cfg-supabase-key" placeholder="sb_publishable_..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Gemini API Key <span class="text-rose-500">*</span></label>
+              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Gemini API Key</label>
               <input type="password" id="cfg-gemini-key" placeholder="AIzaSy... atau AQ.Ab8RN6..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
-              <button type="button" id="btn-test-gemini-key" onclick="testGeminiApiKey()" class="mt-1.5 w-full bg-indigo-100 dark:bg-indigo-900/60 hover:bg-indigo-200 dark:hover:bg-indigo-900 text-indigo-900 dark:text-indigo-200 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-vial"></i> Tes API Key
-              </button>
-            </div>
-            <!-- BLOK INSTRUKSI PEMBAKAR API KEY GEMINI -->
-            <div class="md:col-span-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3 text-[11px] text-amber-900 dark:text-amber-200 space-y-1.5">
-              <div class="font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
-                CARA MENDAPATKAN & MENGINSTAL GEMINI API KEY (WAJIB jika tombol AI tidak berfungsi)
-              </div>
-              <ol class="list-decimal ml-5 space-y-0.5 leading-relaxed">
-                <li>Buka <strong>https://aistudio.google.com/apikey</strong> → login dengan akun Google.</li>
-                <li>Klik <strong>"Create API Key"</strong> → pilih project (atau buat project baru) → salin key yang muncul (format <code>AQ.Ab8RN6...</code> atau <code>AIzaSy...</code>).</li>
-                <li>Tempel key ke kolom <strong>"Gemini API Key"</strong> di atas pada panel ini.</li>
-                <li>Klik <strong>"Tes API Key"</strong> untuk memverifikasi key aktif & valid.</li>
-                <li>Jika tes SUKSES, klik <strong>"Simpan & Hubungkan"</strong>.</li>
-              </ol>
-              <div class="mt-1 pt-1 border-t border-amber-200/60 dark:border-amber-800/40">
-                <strong>Catatan keamanan:</strong> API key yang Anda simpan di sini disimpan di <em>localStorage browser</em> Superadmin (tidak terkirim ke server). Setiap browser guru perlu mengulang langkah yang sama, ATAU minta setiap guru login sebagai dirinya sendiri lalu minta Superadmin membagikan key via panel ini. <strong>JANGAN commit API key ke repository GitHub publik</strong> — Google akan otomatis menonaktifkan key yang ter-expose.
-              </div>
             </div>
             <div class="md:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-1">
               <span class="text-[11px] text-slate-500 dark:text-slate-400">
@@ -2634,22 +2602,37 @@
       const lm2 = document.getElementById("lkpd-model-2").value;
       const lj2 = parseInt(document.getElementById("lkpd-jumlah-2").value || "2", 10);
 
-      let soal1Lines = [`Bentuk Instrumen: ${m1} (${j1} Butir Soal)\nPetunjuk: Jawablah pertanyaan berikut sesuai kondisi dan pemahaman Anda sebelum layanan dimulai.\n`];
+      // Tiap soal dipisahkan baris kosong (\n\n) supaya formatter dapat
+      // memberi jarak antar soal secara konsisten.
+      let soal1Lines = [`Bentuk Instrumen: ${m1} (${j1} Butir Soal)`, `Petunjuk: Jawablah pertanyaan berikut sesuai kondisi dan pemahaman Anda sebelum layanan dimulai.`, ``];
       for (let i = 1; i <= j1; i++) {
         if (m1.includes("Pilihan Ganda")) {
           soal1Lines.push(
-            `${i}. Dalam konteks "${ctx.judul}", langkah paling tepat yang mencerminkan sikap positif ${ctx.kelas} adalah...\n` +
-            `   A. Mengabaikan situasi dan menunggu orang lain bertindak\n` +
-            `   B. Mengenali situasi secara sadar, menganalisis dampak, dan mengambil tindakan bertanggung jawab\n` +
-            `   C. Mengikuti arus teman sebaya tanpa mempertimbangkan konsekuensi\n` +
-            `   D. Menunda penyelesaian masalah hingga menimbulkan hambatan baru`
+            `${i}. Dalam konteks "${ctx.judul}", langkah paling tepat yang mencerminkan sikap positif ${ctx.kelas} adalah...`,
+            `A. Mengabaikan situasi dan menunggu orang lain bertindak`,
+            `B. Mengenali situasi secara sadar, menganalisis dampak, dan mengambil tindakan bertanggung jawab`,
+            `C. Mengikuti arus teman sebaya tanpa mempertimbangkan konsekuensi`,
+            `D. Menunda penyelesaian masalah hingga menimbulkan hambatan baru`,
+            ``
           );
         } else if (m1.includes("Likert")) {
-          soal1Lines.push(`${i}. Pernyataan ${i}: Saya memahami langkah praktis untuk menerapkan "${ctx.judul}" dalam keseharian saya. [ (1) Sangat Tidak Sesuai | (2) Tidak Sesuai | (3) Sesuai | (4) Sangat Sesuai ]`);
+          soal1Lines.push(
+            `${i}. Pernyataan: Saya memahami langkah praktis untuk menerapkan "${ctx.judul}" dalam keseharian saya.`,
+            `[ (1) Sangat Tidak Sesuai | (2) Tidak Sesuai | (3) Sesuai | (4) Sangat Sesuai ]`,
+            ``
+          );
         } else if (m1.includes("Ceklis")) {
-          soal1Lines.push(`${i}. Indikator ${i}: Saya pernah mengalami tantangan terkait "${ctx.judul}" dalam 1 bulan terakhir. [ Ya / Tidak ]`);
+          soal1Lines.push(
+            `${i}. Indikator: Saya pernah mengalami tantangan terkait "${ctx.judul}" dalam 1 bulan terakhir.`,
+            `[ Ya / Tidak ]`,
+            ``
+          );
         } else {
-          soal1Lines.push(`${i}. Tuliskan satu pemahaman awal atau pengalaman Anda yang berkaitan dengan "${ctx.judul}": ........................................................`);
+          soal1Lines.push(
+            `${i}. Tuliskan satu pemahaman awal atau pengalaman Anda yang berkaitan dengan "${ctx.judul}":`,
+            ``,
+            ``
+          );
         }
       }
       document.getElementById("rpl-asesmen-awal").value = soal1Lines.join("\n");
@@ -2662,54 +2645,68 @@
         `3. Kolaborasi & Komunikasi: Kemampuan bekerja sama, menghargai pendapat teman, dan menyampaikan gagasan secara asertif.\n` +
         `4. Penyelesaian LKPD: Ketepatan dan kedalaman jawaban pada Lembar Kerja Peserta Didik.`;
 
-      let soal2Lines = [`Bentuk Instrumen: ${m2} (${j2} Butir Soal)\nPetunjuk: Kerjakan butir evaluasi akhir berikut untuk mengukur kedalaman pemahaman dan rencana tindak lanjut Anda.\n`];
+      let soal2Lines = [`Bentuk Instrumen: ${m2} (${j2} Butir Soal)`, `Petunjuk: Kerjakan butir evaluasi akhir berikut untuk mengukur kedalaman pemahaman dan rencana tindak lanjut Anda.`, ``];
       for (let i = 1; i <= j2; i++) {
         if (m2.includes("Uraian")) {
-          soal2Lines.push(`${i}. Analisislah mengapa penerapan "${ctx.judul}" sangat penting bagi kesuksesan Anda sebagai peserta didik ${ctx.kelas}, dan berikan 2 contoh tindakan nyatanya!`);
+          soal2Lines.push(`${i}. Analisislah mengapa penerapan "${ctx.judul}" sangat penting bagi kesuksesan Anda sebagai peserta didik ${ctx.kelas}, dan berikan 2 contoh tindakan nyatanya!`, ``, ``);
         } else if (m2.includes("Studi Kasus")) {
-          soal2Lines.push(`${i}. Kasus ${i}: Seorang teman di kelas mengalami kesulitan serius terkait "${ctx.judul}" sehingga menurunkan semangat belajarnya. Rancanglah langkah solusi yang empatik dan efektif!`);
+          soal2Lines.push(`${i}. Kasus: Seorang teman di kelas mengalami kesulitan serius terkait "${ctx.judul}" sehingga menurunkan semangat belajarnya. Rancanglah langkah solusi yang empatik dan efektif!`, ``, ``);
         } else if (m2.includes("Rubrik")) {
-          soal2Lines.push(`${i}. Kriteria Kinerja ${i}: Peserta didik mampu mempresentasikan rencana aksi "${ctx.judul}" secara sistematis, realistis, dan komunikatif (Skor 1–4).`);
+          soal2Lines.push(`${i}. Kriteria Kinerja: Peserta didik mampu mempresentasikan rencana aksi "${ctx.judul}" secara sistematis, realistis, dan komunikatif (Skor 1–4).`, ``, ``);
         } else {
-          soal2Lines.push(`${i}. Refleksi ${i}: Tuliskan hal baru yang Anda sadari setelah mengikuti layanan "${ctx.judul}" serta komitmen perubahan diri mulai hari ini!`);
+          soal2Lines.push(`${i}. Refleksi: Tuliskan hal baru yang Anda sadari setelah mengikuti layanan "${ctx.judul}" serta komitmen perubahan diri mulai hari ini!`, ``, ``);
         }
       }
       document.getElementById("rpl-asesmen-sumatif").value = soal2Lines.join("\n");
 
       let lkpdLines = [
         `JUDUL LKPD: Eksplorasi & Aksi Nyata "${ctx.judul}"`,
-        `Identitas: Nama: ............................ | Kelas: ${ctx.kelas} | Tanggal: ............................`,
-        `Petunjuk Belajar: Bacalah setiap instruksi aktivitas dengan saksama (Mindful), diskusikan secara terbuka (Meaningful), dan tuangkan gagasan terbaikmu!\n`,
+        `Identitas: Nama: ____________________ | Kelas: ${ctx.kelas} | Tanggal: ____________`,
+        `Petunjuk Belajar: Bacalah setiap instruksi aktivitas dengan saksama (Mindful), diskusikan secara terbuka (Meaningful), dan tuangkan gagasan terbaikmu!`,
+        ``,
         `BAGIAN A: ${lm1} (${lj1} Butir)`
       ];
       for (let i = 1; i <= lj1; i++) {
         if (lm1.includes("Pilihan Ganda")) {
           lkpdLines.push(
-            `${i}. Situasi Kontekstual ${i} terkait "${ctx.judul}": Apa respons terbaik yang mencerminkan karakter pelajar Pancasila?\n` +
-            `   A. Bersikap pasif dan menghindari tanggung jawab\n` +
-            `   B. Melakukan refleksi diri, berdiskusi secara asertif, dan mengambil langkah solusi terukur\n` +
-            `   C. Menyalahkan keadaan tanpa mencari jalan keluar\n` +
-            `   D. Mengambil keputusan tergesa-gesa tanpa pertimbangan`
+            `${i}. Situasi Kontekstual terkait "${ctx.judul}": Apa respons terbaik yang mencerminkan karakter pelajar Pancasila?`,
+            `A. Bersikap pasif dan menghindari tanggung jawab`,
+            `B. Melakukan refleksi diri, berdiskusi secara asertif, dan mengambil langkah solusi terukur`,
+            `C. Menyalahkan keadaan tanpa mencari jalan keluar`,
+            `D. Mengambil keputusan tergesa-gesa tanpa pertimbangan`,
+            ``
           );
         } else if (lm1.includes("Tabel")) {
-          lkpdLines.push(`${i}. Identifikasi Poin ${i}: Tuliskan 1 kebiasaan/situasi nyata terkait "${ctx.judul}", dampaknya bagi diri Anda, dan strategi perbaikannya.`);
+          lkpdLines.push(
+            `${i}. Identifikasi Poin: Tuliskan 1 kebiasaan/situasi nyata terkait "${ctx.judul}", dampaknya bagi diri Anda, dan strategi perbaikannya.`,
+            ``,
+            ``
+          );
         } else if (lm1.includes("Isian")) {
-          lkpdLines.push(`${i}. Lengkapi pernyataan berikut: Ketika menghadapi tantangan dalam "${ctx.judul}", langkah pertama yang akan saya lakukan adalah ............................ karena ............................`);
+          lkpdLines.push(
+            `${i}. Lengkapi pernyataan berikut: Ketika menghadapi tantangan dalam "${ctx.judul}", langkah pertama yang akan saya lakukan adalah __________________ karena __________________.`,
+            ``,
+            ``
+          );
         } else {
-          lkpdLines.push(`${i}. Aktivitas Analisis ${i}: Amati fenomena/kasus "${ctx.judul}" di lingkungan sekolahmu. Identifikasi penyebab utamanya dan tuliskan solusi terbaik versi kelompokmu!`);
+          lkpdLines.push(
+            `${i}. Aktivitas Analisis: Amati fenomena/kasus "${ctx.judul}" di lingkungan sekolahmu. Identifikasi penyebab utamanya dan tuliskan solusi terbaik versi kelompokmu!`,
+            ``,
+            ``
+          );
         }
       }
 
-      lkpdLines.push(`\nBAGIAN B: ${lm2} (${lj2} Butir)`);
+      lkpdLines.push(`BAGIAN B: ${lm2} (${lj2} Butir)`);
       for (let i = 1; i <= lj2; i++) {
         if (lm2.includes("Proyek")) {
-          lkpdLines.push(`${i}. Tugas Proyek ${i}: Buatlah rancangan poster/infografis kampanye positif bertema "${ctx.judul}" beserta pesan utamanya!`);
+          lkpdLines.push(`${i}. Tugas Proyek: Buatlah rancangan poster/infografis kampanye positif bertema "${ctx.judul}" beserta pesan utamanya!`, ``, ``);
         } else if (lm2.includes("Ceklis")) {
-          lkpdLines.push(`${i}. Evaluasi Kebiasaan ${i}: Tuliskan target kebiasaan baru terkait "${ctx.judul}" yang akan Anda pantau selama 7 hari ke depan.`);
+          lkpdLines.push(`${i}. Evaluasi Kebiasaan: Tuliskan target kebiasaan baru terkait "${ctx.judul}" yang akan Anda pantau selama 7 hari ke depan.`, ``, ``);
         } else if (lm2.includes("Uraian")) {
-          lkpdLines.push(`${i}. Pertanyaan Analisis Mendalam ${i}: Bagaimana keterkaitan antara penguasaan "${ctx.judul}" dengan cita-cita dan masa depan Anda? Jelaskan!`);
+          lkpdLines.push(`${i}. Pertanyaan Analisis Mendalam: Bagaimana keterkaitan antara penguasaan "${ctx.judul}" dengan cita-cita dan masa depan Anda? Jelaskan!`, ``, ``);
         } else {
-          lkpdLines.push(`${i}. Rencana Aksi Nyata ${i}: Tuliskan 1 komitmen konkret yang akan Anda terapkan mulai minggu ini terkait "${ctx.judul}", beserta indikator keberhasilannya!`);
+          lkpdLines.push(`${i}. Rencana Aksi Nyata: Tuliskan 1 komitmen konkret yang akan Anda terapkan mulai minggu ini terkait "${ctx.judul}", beserta indikator keberhasilannya!`, ``, ``);
         }
       }
       document.getElementById("rpl-lkpd").value = lkpdLines.join("\n");
@@ -2766,7 +2763,7 @@
     async function callGeminiJson(promptText, responseSchemaObj) {
       const activeKey = getActiveGeminiApiKey();
       if (!activeKey) {
-        throw new Error("Gemini API Key belum diatur. Login sebagai Superadmin → menu 'Kelola Akun' → 'Tampilkan / Ubah API' → isi kolom Gemini API Key → Simpan.");
+        throw new Error("Gemini API Key belum diatur oleh Superadmin.");
       }
 
       // Model Gemini diperbarui: model lama (gemini-2.0-flash & gemini-2.5-flash)
@@ -2786,208 +2783,88 @@
         }
       };
 
-      // PENTING: Sejak pertengahan 2026, Google AI Studio mengeluarkan API key berformat
-      // "AQ.Ab8RN6..." (Authentication Key) sebagai pengganti format lama "AIzaSy...".
-      // Format AQ. TIDAK bisa dipakai dengan parameter URL ?key=... (akan return 401
-      // ACCESS_TOKEN_TYPE_UNSUPPORTED). Format AQ. WAJIB dipakai via HTTP header
-      // "x-goog-api-key". Untuk format AIzaSy..., kita tetap pertahankan fallback
-      // via query parameter agar backward-compatible.
-      const isAqFormat = activeKey.startsWith("AQ.");
-      const buildUrl = (modelName, useHeader) => {
-        const base = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
-        // Untuk format AQ., JANGAN sertakan ?key= sama sekali (cukup di header).
-        // Untuk format AIzaSy..., tetap pakai ?key= agar kompatibel dengan SDK lama.
-        if (useHeader) return base;
-        return `${base}?key=${encodeURIComponent(activeKey)}`;
-      };
-      const buildHeaders = (useHeader) => {
-        const h = { "Content-Type": "application/json" };
-        if (useHeader) h["x-goog-api-key"] = activeKey;
-        return h;
-      };
-
       let lastErrorMessage = "Gagal terhubung ke layanan Gemini AI.";
       let lastErrorStatus = 0;
-      let detectedDisabledKey = false;
+      const seenErrors = new Set();
 
       for (const modelName of modelsToTry) {
-        // Untuk format AQ., utamakan header; untuk AIzaSy..., utamakan query param.
-        const authStrategies = isAqFormat ? [true, false] : [false, true];
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
+        const delays = [600, 1200];
 
-        for (const useHeader of authStrategies) {
-          const url = buildUrl(modelName, useHeader);
-          const delays = [600, 1200];
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const response = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
 
-          for (let attempt = 0; attempt <= delays.length; attempt++) {
-            try {
-              const response = await fetch(url, {
-                method: "POST",
-                headers: buildHeaders(useHeader),
-                body: JSON.stringify(payload)
-              });
-
-              if (!response.ok) {
-                let apiErrDetail = `HTTP ${response.status}`;
-                let errReason = "";
-                try {
-                  const errJson = await response.json();
-                  if (errJson?.error?.message) {
-                    apiErrDetail = errJson.error.message;
-                  }
-                  // Ambil reason: ACCESS_TOKEN_TYPE_UNSUPPORTED, API_KEY_INVALID, dll.
-                  const details = errJson?.error?.details || [];
-                  for (const d of details) {
-                    if (d?.reason) { errReason = d.reason; break; }
-                  }
-                } catch (_) {}
-
-                lastErrorStatus = response.status;
-                lastErrorMessage = apiErrDetail;
-
-                // Deteksi spesifik: API key ditolak/dinonaktifkan Google
-                // ACCESS_TOKEN_TYPE_UNSUPPORTED = format AQ. tidak dikenali/ditandai
-                // API_KEY_INVALID = key sudah di-disable Google (biasanya karena ter-expose di repo publik)
-                if (
-                  response.status === 401 ||
-                  errReason === "ACCESS_TOKEN_TYPE_UNSUPPORTED" ||
-                  errReason === "API_KEY_INVALID"
-                ) {
-                  detectedDisabledKey = true;
-                  // Coba strategi auth lain dulu sebelum melempar error final
-                  if (useHeader === true && isAqFormat) {
-                    // Sudah pakai header, coba query param sebagai upaya terakhir
-                    break;
-                  }
-                  throw new Error(
-                    "API Key Gemini DITOLAK (HTTP 401" +
-                    (errReason ? " - " + errReason : "") +
-                    "). Kemungkinan besar Google MENONAKTIFKAN key ini otomatis karena ter-expose di repository GitHub publik. " +
-                    "Solusi: 1) Buat API key baru di https://aistudio.google.com/apikey → 2) Login Superadmin → menu 'Kelola Akun' → 'Tampilkan / Ubah API' → tempel key baru → Simpan."
-                  );
+            if (!response.ok) {
+              let apiErrDetail = `HTTP ${response.status}`;
+              try {
+                const errJson = await response.json();
+                if (errJson?.error?.message) {
+                  apiErrDetail = errJson.error.message;
                 }
+              } catch (_) {}
 
-                if (response.status === 403) {
-                  throw new Error(
-                    "Akses Gemini diblokir (HTTP 403: " + apiErrDetail + "). " +
-                    "Periksa API restriction di Google Cloud Console → pastikan 'Generative Language API' / 'Gemini API' diizinkan, " +
-                    "dan Application restriction menyertakan URL GitHub Pages Anda."
-                  );
-                }
+              lastErrorStatus = response.status;
+              lastErrorMessage = apiErrDetail;
+              seenErrors.add(`${response.status}:${apiErrDetail}`);
 
-                // 400 = bisa "User location is not supported" atau request body salah.
-                if (response.status === 400) {
-                  if (/location is not supported|region|negara|lokasi/i.test(apiErrDetail)) {
-                    throw new Error("Lokasi pengguna tidak didukung oleh Gemini AI (" + apiErrDetail + "). Coba akses aplikasi dari jaringan/region yang didukung Google AI Studio (Indonesia umumnya didukung).");
-                  }
-                  throw new Error("Permintaan ditolak Gemini (HTTP 400): " + apiErrDetail);
-                }
-
-                // 404 = model tidak tersedia -> langsung lanjut ke model berikutnya tanpa retry
-                if (response.status === 404) {
-                  break;
-                }
-
-                // 429 / 5xx -> retry dengan delay
-                throw new Error(apiErrDetail);
+              // 401 / 403 = API key salah/blokir -> berhenti langsung, tidak perlu coba model lain
+              if (response.status === 401 || response.status === 403) {
+                throw new Error(`API Key Gemini ditolak (HTTP ${response.status}: ${apiErrDetail}). Periksa kembali API Key pada panel Konfigurasi Superadmin.`);
               }
 
-              const result = await response.json();
-              const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (!rawText) throw new Error("Respons AI kosong");
-
-              const cleanedJson = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-              return JSON.parse(cleanedJson);
-            } catch (err) {
-              lastErrorMessage = err.message || lastErrorMessage;
-
-              // Hentikan total untuk error yang tidak akan sembuh walau ganti model/auth
-              if (
-                lastErrorMessage.includes("API Key Gemini DITOLAK") ||
-                lastErrorMessage.includes("Akses Gemini diblokir") ||
-                lastErrorMessage.includes("Lokasi pengguna tidak didukung") ||
-                lastErrorMessage.includes("Permintaan ditolak Gemini")
-              ) {
-                throw err;
+              // 400 = bisa berupa "User location is not supported" atau request body salah.
+              // Untuk "location not supported" kita berhenti karena semua model akan gagal sama.
+              if (response.status === 400) {
+                if (/location is not supported|region|negara|lokasi/i.test(apiErrDetail)) {
+                  throw new Error("Lokasi pengguna tidak didukung oleh Gemini AI (" + apiErrDetail + "). Coba akses aplikasi dari jaringan/region yang didukung Google AI Studio.");
+                }
+                // 400 lain (mis. schema) -> lempar spesifik
+                throw new Error("Permintaan ditolak Gemini (HTTP 400): " + apiErrDetail);
               }
 
-              if (attempt === delays.length) break;
-              await new Promise((r) => setTimeout(r, delays[attempt]));
+              // 404 = model tidak tersedia -> langsung lanjut ke model berikutnya tanpa retry
+              if (response.status === 404) {
+                break;
+              }
+
+              // 429 / 5xx -> retry dengan delay
+              throw new Error(apiErrDetail);
             }
+
+            const result = await response.json();
+            const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawText) throw new Error("Respons AI kosong");
+
+            const cleanedJson = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+            return JSON.parse(cleanedJson);
+          } catch (err) {
+            lastErrorMessage = err.message || lastErrorMessage;
+
+            // Hentikan total untuk error yang tidak akan sembuh walau ganti model
+            if (
+              lastErrorMessage.includes("API Key Gemini ditolak") ||
+              lastErrorMessage.includes("Lokasi pengguna tidak didukung") ||
+              lastErrorMessage.includes("Permintaan ditolak Gemini")
+            ) {
+              throw err;
+            }
+
+            if (attempt === delays.length) break;
+            await new Promise((r) => setTimeout(r, delays[attempt]));
           }
-          // Jika strategi auth ini menyebabkan detectedDisabledKey, coba strategi berikutnya dulu
-          if (detectedDisabledKey && useHeader === true && isAqFormat) continue;
         }
       }
 
-      // Jika sampai di sini berarti semua model + strategi sudah dicoba dan gagal
-      if (detectedDisabledKey) {
-        throw new Error(
-          "API Key Gemini tidak dikenali Google (semua metode auth sudah dicoba). " +
-          "Kemungkinan besar key sudah DINONAKTIFKAN Google karena ter-expose di repository GitHub publik. " +
-          "Buat API key baru di https://aistudio.google.com/apikey lalu set via panel Superadmin."
-        );
-      }
+      // Jika sampai di sini berarti semua model sudah dicoba dan gagal (umumnya 404/429/5xx)
       if (lastErrorStatus === 404) {
         throw new Error("Semua model Gemini yang dicoba sudah tidak tersedia (404). Perbarui daftar model di kode aplikasi.");
       }
       throw new Error(lastErrorMessage);
-    }
-
-    // =========================================================================
-    // 6B. TES KONEKSI GEMINI API KEY (untuk panel Superadmin)
-    // =========================================================================
-    async function testGeminiApiKey() {
-      if (!currentUser || currentUser.role !== "superadmin") return;
-      const keyToTest = (document.getElementById("cfg-gemini-key").value || "").trim() || getActiveGeminiApiKey();
-      if (!keyToTest) {
-        showToast("Isi dulu Gemini API Key pada kolom di atas.", "error");
-        return;
-      }
-
-      const btnTest = document.getElementById("btn-test-gemini-key");
-      if (btnTest) {
-        btnTest.disabled = true;
-        btnTest.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Menguji...';
-      }
-
-      const isAq = keyToTest.startsWith("AQ.");
-      const url = isAq
-        ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
-        : "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(keyToTest);
-      const headers = { "Content-Type": "application/json" };
-      if (isAq) headers["x-goog-api-key"] = keyToTest;
-
-      try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({ contents: [{ parts: [{ text: "Balas dengan satu kata: OK" }] }] })
-        });
-        const j = await res.json();
-        if (res.ok && j?.candidates?.[0]?.content?.parts?.[0]?.text) {
-          const txt = j.candidates[0].content.parts[0].text.slice(0, 40);
-          showToast("SUKSES! API Key valid. Respons AI: \"" + txt + "...\"");
-        } else {
-          const msg = j?.error?.message || ("HTTP " + res.status);
-          const reason = (j?.error?.details || []).find((d) => d?.reason)?.reason || "";
-          let hint = "";
-          if (res.status === 401 || reason === "ACCESS_TOKEN_TYPE_UNSUPPORTED" || reason === "API_KEY_INVALID") {
-            hint = " | KEY DITOLAK/DINONAKTIFKAN Google. Buat key baru di https://aistudio.google.com/apikey";
-          } else if (res.status === 400 && /location/i.test(msg)) {
-            hint = " | Region tidak didukung. Coba dari jaringan lain.";
-          } else if (res.status === 403) {
-            hint = " | Cek API restriction di Google Cloud Console (izinkan Generative Language API & URL GitHub Pages).";
-          }
-          showToast("GAGAL (" + res.status + (reason ? "/" + reason : "") + "): " + msg + hint, "error");
-        }
-      } catch (e) {
-        showToast("Gagal menghubungi Gemini: " + e.message, "error");
-      } finally {
-        if (btnTest) {
-          btnTest.disabled = false;
-          btnTest.innerHTML = '<i class="fa-solid fa-vial"></i> Tes API Key';
-        }
-      }
     }
 
     function showAiLoading(show, title = "", desc = "") {
@@ -3448,6 +3325,219 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
       return escapeHtml(text).replace(/\n/g, "<br>");
     }
 
+    // =========================================================================
+    // 8A. FORMATTER SOAL ASESMEN & LKPD — RAPI SESUAI STANDAR SOAL SEKOLAH
+    // =========================================================================
+    // Mengubah teks soal biasa (dengan \n) menjadi HTML terstruktur:
+    // - Header instruksi (Bentuk Instrumen, Petunjuk, JUDUL, BAGIAN) -> bold
+    // - Baris bernomor "1. ..." -> soal
+    // - Baris "A. / B. / C. / D." -> pilihan ganda (indent)
+    // - Baris dengan "....." atau garis bawah -> ruang jawaban bergaris
+    // - Baris "[ Ya / Tidak ]" / "[ (1) ... | (2) ... ]" -> pilihan checkbox/skala
+    // - Setiap soal diberi jarak + ruang jawaban di bawahnya
+    function formatSoalHtml(rawText, opts) {
+      opts = opts || {};
+      const answerLines = opts.answerLines || 2;       // jumlah baris ruang jawaban
+      const withAnswerSpace = opts.withAnswerSpace !== false; // default true
+      if (!rawText || !rawText.trim()) return "<p style='font-style:italic; color:#666;'>[Belum ada konten soal]</p>";
+
+      const lines = String(rawText).split(/\r?\n/);
+      const blocks = [];
+      let currentQuestion = null;   // { text, options: [], isLikert, isChecklist, hasInlineAnswer }
+      let headerBuffer = [];
+
+      const isQuestionStart = (s) => /^\s*\d+\.\s/.test(s);
+      const isOptionLine = (s) => /^\s*[A-Da-d][.)]\s/.test(s);
+      const isLikertLine = (s) => /\[\s*\(?\s*1\s*\)?\s*Sangat/i.test(s) || /\(1\)\s*Sangat/i.test(s);
+      const isChecklistLine = (s) => /\[\s*Ya\s*\/\s*Tidak\s*\]/i.test(s);
+      const isHeaderLine = (s) => {
+        // Header ALL-CAPS seperti "A. INSTRUMEN ASESMEN AWAL", "B. KUNCI JAWABAN", dll.
+        // HANYA dianggap header jika A./B./C. diikuti oleh kata ALL-CAPS panjang (>=4 huruf).
+        // Opsi pilihan ganda "A. Mengabaikan situasi" TIDAK dianggap header.
+        if (/^[A-C]\.\s+[A-Z][A-Z]{3,}/.test(s)) return true;
+        if (/^(Bentuk Instrumen|Petunjuk|JUDUL|Identitas|BAGIAN|Aspek yang Diamati|Kategori|Rumus|---|====)/i.test(s)) return true;
+        if (/^[-=]{6,}/.test(s)) return true;
+        return false;
+      };
+      const isAnswerMarker = (s) => /\.{5,}|_{3,}|……………………|………/.test(s);
+
+      const flushQuestion = () => {
+        if (!currentQuestion) return;
+        blocks.push(renderQuestionBlock(currentQuestion, withAnswerSpace, answerLines));
+        currentQuestion = null;
+      };
+      const flushHeader = () => {
+        if (headerBuffer.length === 0) return;
+        const joined = headerBuffer.join("<br>");
+        blocks.push(`<div style="margin:8px 0 6px 0; padding:4px 8px; background:#f1f5f9; border-left:3px solid #6366f1; font-size:10.5pt; font-weight:600; line-height:1.5;">${joined}</div>`);
+        headerBuffer = [];
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const line = raw.replace(/\s+$/g, "");
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          // baris kosong -> penanda pemisah, lanjutkan tanpa aksi
+          continue;
+        }
+
+        if (isHeaderLine(trimmed)) {
+          flushQuestion();
+          headerBuffer.push(escapeHtml(trimmed));
+          continue;
+        }
+
+        if (isQuestionStart(trimmed)) {
+          flushQuestion();
+          flushHeader();
+          currentQuestion = {
+            text: escapeHtml(trimmed),
+            options: [],
+            isLikert: false,
+            isChecklist: false,
+            hasInlineAnswer: isAnswerMarker(trimmed)
+          };
+          if (isLikertLine(trimmed)) currentQuestion.isLikert = true;
+          if (isChecklistLine(trimmed)) currentQuestion.isChecklist = true;
+          continue;
+        }
+
+        // baris opsi pilihan ganda
+        if (isOptionLine(trimmed) && currentQuestion) {
+          currentQuestion.options.push(escapeHtml(trimmed));
+          continue;
+        }
+
+        // baris Likert atau checklist yang berdiri sendiri (melengkapi soal sebelumnya)
+        if (currentQuestion && (isLikertLine(trimmed) || isChecklistLine(trimmed))) {
+          if (isLikertLine(trimmed)) currentQuestion.isLikert = true;
+          if (isChecklistLine(trimmed)) currentQuestion.isChecklist = true;
+          currentQuestion.options.push(escapeHtml(trimmed));
+          continue;
+        }
+
+        // Baris pelengkap (sub-poin, lanjutan soal, dsb.)
+        if (currentQuestion) {
+          // Tambahkan sebagai baris lanjutan soal
+          currentQuestion.text += "<br>" + escapeHtml(trimmed);
+        } else {
+          // Teks pengantar bebas
+          flushHeader();
+          blocks.push(`<p style="margin:4px 0; line-height:1.5; text-align:justify;">${escapeHtml(trimmed)}</p>`);
+        }
+      }
+      flushQuestion();
+      flushHeader();
+
+      return blocks.join("");
+    }
+
+    function renderQuestionBlock(q, withAnswerSpace, answerLines) {
+      // Kontainer soal
+      let inner = `<div style="margin-top:10px; margin-bottom:4px; line-height:1.55; text-align:justify;">${q.text}</div>`;
+
+      // Opsi pilihan ganda
+      if (q.options.length && !q.isLikert && !q.isChecklist) {
+        inner += `<div style="margin-left:24px; margin-top:4px; line-height:1.7;">`;
+        q.options.forEach((opt) => {
+          inner += `<div style="margin-bottom:2px;">${opt}</div>`;
+        });
+        inner += `</div>`;
+      }
+
+      // Skala Likert — tampilkan sebagai baris pilihan terformat
+      if (q.isLikert && q.options.length) {
+        inner += `<div style="margin-left:24px; margin-top:4px; line-height:1.7;">`;
+        q.options.forEach((opt) => {
+          if (/Sangat|Tidak Sesuai|\(1\)|\(2\)|\(3\)|\(4\)/i.test(opt)) {
+            inner += `<div style="margin-bottom:4px; padding:3px 8px; background:#fafafa; border:1px solid #e5e7eb; border-radius:4px; display:inline-block; margin-right:6px;">${opt}</div>`;
+          } else {
+            inner += `<div style="margin-bottom:2px;">${opt}</div>`;
+          }
+        });
+        inner += `</div>`;
+      }
+
+      // Checklist Ya/Tidak
+      if (q.isChecklist && q.options.length) {
+        inner += `<div style="margin-left:24px; margin-top:4px; line-height:1.7;">`;
+        q.options.forEach((opt) => {
+          inner += `<div style="margin-bottom:2px;">${opt}</div>`;
+        });
+        inner += `</div>`;
+      }
+
+      // Ruang jawaban (kecuali soal pilihan ganda murni atau soal yang sudah punya tanda ..... inline)
+      const isMultipleChoiceWithText = q.options.length >= 2 && !q.isLikert && !q.isChecklist;
+      if (withAnswerSpace && !isMultipleChoiceWithText && !q.hasInlineAnswer) {
+        // Untuk Likert & checklist, ruang jawaban cukup 1 baris pendek (tempat pilih jawaban)
+        if (q.isLikert || q.isChecklist) {
+          inner += `<div style="margin-left:24px; margin-top:4px; font-size:10pt; color:#444;">Jawaban: <span style="border-bottom:1px solid #000; padding:0 28px;">&nbsp;</span></div>`;
+        } else {
+          // Soal uraian / isian -> beri beberapa baris kosong bergaris
+          for (let i = 0; i < answerLines; i++) {
+            inner += `<div style="margin-left:18px; margin-top:10px; border-bottom:1px dotted #444; height:1.4em;"></div>`;
+          }
+        }
+      }
+
+      return `<div style="margin-bottom:12px; padding-bottom:4px;">${inner}</div>`;
+    }
+
+    // Formatter untuk materi/sintaks (paragraf justified, heading deteksi otomatis)
+    function formatMateriHtml(rawText) {
+      if (!rawText || !rawText.trim()) return "<p style='font-style:italic; color:#666;'>[Belum ada konten materi]</p>";
+      const lines = String(rawText).split(/\r?\n/);
+      const out = [];
+      let inList = false;
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const trimmed = raw.trim();
+        if (!trimmed) {
+          // baris kosong -> akhiri paragraf/list berjalan
+          if (inList) { out.push("</ul>"); inList = false; }
+          continue;
+        }
+
+        // Heading: "A. / B. / C. / 1. Tahap ..." di awal baris DAN diawali huruf besar
+        if (/^[A-C]\.\s/.test(trimmed) || /^Tahap (Awal|Inti|Penutup)/.test(trimmed) || /^BAGIAN\s+[A-Z]/.test(trimmed)) {
+          if (inList) { out.push("</ul>"); inList = false; }
+          out.push(`<div style="margin-top:10px; margin-bottom:4px; font-weight:bold; font-size:11pt;">${escapeHtml(trimmed)}</div>`);
+          continue;
+        }
+
+        // Sub-poin "1. ... / 2. ..." di awal
+        if (/^\d+\.\s/.test(trimmed) && trimmed.length < 200) {
+          if (!inList) { out.push("<ul style='margin:4px 0 4px 20px; padding:0;'>"); inList = true; }
+          out.push(`<li style="margin-bottom:3px; line-height:1.55; text-align:justify;">${escapeHtml(trimmed.replace(/^\d+\.\s/, ""))}</li>`);
+          continue;
+        }
+
+        // Sub-poin "- ..." atau "• ..."
+        if (/^[-•]\s/.test(trimmed)) {
+          if (!inList) { out.push("<ul style='margin:4px 0 4px 20px; padding:0;'>"); inList = true; }
+          out.push(`<li style="margin-bottom:3px; line-height:1.55; text-align:justify;">${escapeHtml(trimmed.replace(/^[-•]\s/, ""))}</li>`);
+          continue;
+        }
+
+        // Sub-poin "   - ..." (indent)
+        if (/^\s{2,}[-•]\s/.test(raw)) {
+          if (!inList) { out.push("<ul style='margin:4px 0 4px 20px; padding:0;'>"); inList = true; }
+          out.push(`<li style="margin-bottom:3px; line-height:1.55; text-align:justify; margin-left:12px;">${escapeHtml(trimmed.replace(/^[-•]\s/, ""))}</li>`);
+          continue;
+        }
+
+        // Paragraf biasa
+        if (inList) { out.push("</ul>"); inList = false; }
+        out.push(`<p style="margin:4px 0; line-height:1.55; text-align:justify;">${escapeHtml(trimmed)}</p>`);
+      }
+      if (inList) out.push("</ul>");
+      return out.join("");
+    }
+
     function buildKopSuratHtml() {
       const instansiHtml = nl2br(schoolData.instansi || "PEMERINTAH PROVINSI / DINAS PENDIDIKAN");
       const sekolahHtml = escapeHtml(schoolData.namaSekolah || "NAMA SATUAN PENDIDIKAN");
@@ -3547,121 +3637,123 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
         <!-- HALAMAN UTAMA: RENCANA PELAKSANAAN LAYANAN (RPL) BK -->
         ${buildKopSuratHtml()}
 
-        <div style="text-align:center; margin-bottom:12px;">
-          <div class="doc-title-main" style="font-size:12.5pt; font-weight:bold; text-decoration:underline; letter-spacing:0.4px;">
-            RENCANA PELAKSANAAN LAYANAN (RPL) BIMBINGAN DAN KONSELING
+        <div style="text-align:center; margin:6px 0 14px 0;">
+          <div class="doc-title-main" style="font-size:13pt; font-weight:bold; text-decoration:underline; letter-spacing:0.4px; line-height:1.3;">
+            RENCANA PELAKSANAAN LAYANAN (RPL)<br>BIMBINGAN DAN KONSELING
           </div>
-          <div class="doc-title-sub" style="font-size:10.5pt; font-weight:bold; margin-top:2px;">
-            PENDEKATAN PEMBELAJARAN MENDALAM (DEEP LEARNING) – KURIKULUM MERDEKA
+          <div class="doc-title-sub" style="font-size:10.5pt; font-weight:bold; margin-top:6px;">
+            PENDEKATAN PEMBELAJARAN MENDALAM (DEEP LEARNING) &mdash; KURIKULUM MERDEKA
           </div>
-          <div style="font-size:9.5pt; margin-top:2px;">Tahun Pelajaran: ${escapeHtml(schoolData.tahun || "2026/2027")}</div>
+          <div style="font-size:10pt; margin-top:4px;">Tahun Pelajaran: ${escapeHtml(schoolData.tahun || "2026/2027")}</div>
         </div>
 
         <!-- TABEL IDENTITAS LAYANAN -->
-        <table class="rpl-bordered-table" style="margin-bottom:12px;">
+        <table class="rpl-bordered-table" style="margin-bottom:14px;">
           <tr>
-            <td style="width:28%; font-weight:bold; background:#f3f4f6;">Satuan Pendidikan</td>
-            <td style="width:22%;">${escapeHtml(schoolData.namaSekolah)}</td>
-            <td style="width:25%; font-weight:bold; background:#f3f4f6;">Jenjang / Kelas / Fase</td>
-            <td style="width:25%;">${escapeHtml(ctx.jenjang)} / ${escapeHtml(ctx.kelas)}</td>
+            <td style="width:24%; font-weight:bold; background:#f3f4f6; padding:5px 8px;">Satuan Pendidikan</td>
+            <td style="width:26%; padding:5px 8px;">${escapeHtml(schoolData.namaSekolah)}</td>
+            <td style="width:24%; font-weight:bold; background:#f3f4f6; padding:5px 8px;">Jenjang / Kelas / Fase</td>
+            <td style="width:26%; padding:5px 8px;">${escapeHtml(ctx.jenjang)} / ${escapeHtml(ctx.kelas)}</td>
           </tr>
           <tr>
-            <td style="font-weight:bold; background:#f3f4f6;">Komponen Layanan</td>
-            <td>${escapeHtml(ctx.komponen)}</td>
-            <td style="font-weight:bold; background:#f3f4f6;">Bidang Layanan</td>
-            <td>Bidang ${escapeHtml(ctx.bidang)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Komponen Layanan</td>
+            <td style="padding:5px 8px;">${escapeHtml(ctx.komponen)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Bidang Layanan</td>
+            <td style="padding:5px 8px;">Bidang ${escapeHtml(ctx.bidang)}</td>
           </tr>
           <tr>
-            <td style="font-weight:bold; background:#f3f4f6;">Jenis Layanan</td>
-            <td>${escapeHtml(ctx.jenis)}</td>
-            <td style="font-weight:bold; background:#f3f4f6;">Fungsi Layanan</td>
-            <td>${escapeHtml(ctx.fungsi)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Jenis Layanan</td>
+            <td style="padding:5px 8px;">${escapeHtml(ctx.jenis)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Fungsi Layanan</td>
+            <td style="padding:5px 8px;">${escapeHtml(ctx.fungsi)}</td>
           </tr>
           <tr>
-            <td style="font-weight:bold; background:#f3f4f6;">Aspek Perkembangan (SKKPD)</td>
-            <td colspan="3">${escapeHtml(ctx.aspek)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Alokasi Waktu</td>
+            <td style="padding:5px 8px;">${escapeHtml(ctx.waktu)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Pertemuan ke-</td>
+            <td style="padding:5px 8px;">1 (satu) dari ... pertemuan RPL</td>
           </tr>
           <tr>
-            <td style="font-weight:bold; background:#f3f4f6;">Tema Layanan</td>
-            <td colspan="3">${escapeHtml(ctx.tema)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Aspek Perkembangan (SKKPD)</td>
+            <td colspan="3" style="padding:5px 8px;">${escapeHtml(ctx.aspek)}</td>
           </tr>
           <tr>
-            <td style="font-weight:bold; background:#f3f4f6;">Topik / Judul Layanan</td>
-            <td colspan="3" style="font-weight:bold;">${escapeHtml(ctx.judul)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Tema Layanan</td>
+            <td colspan="3" style="padding:5px 8px;">${escapeHtml(ctx.tema)}</td>
           </tr>
           <tr>
-            <td style="font-weight:bold; background:#f3f4f6;">Alokasi Waktu</td>
-            <td colspan="3">${escapeHtml(ctx.waktu)}</td>
+            <td style="font-weight:bold; background:#f3f4f6; padding:5px 8px;">Topik / Judul Layanan</td>
+            <td colspan="3" style="padding:5px 8px; font-weight:bold;">${escapeHtml(ctx.judul)}</td>
           </tr>
         </table>
 
         <!-- TABEL KOMPONEN INTI DEEP LEARNING & SKKPD -->
         <table class="rpl-bordered-table">
           <tr>
-            <th style="width:5%; text-align:center; background:#e5e7eb;">No</th>
-            <th style="width:27%; text-align:left; background:#e5e7eb;">Komponen RPL</th>
-            <th style="width:68%; text-align:left; background:#e5e7eb;">Uraian Rencana Pelaksanaan Layanan</th>
+            <th style="width:5%; text-align:center; background:#e5e7eb; padding:6px 8px;">No</th>
+            <th style="width:27%; text-align:left; background:#e5e7eb; padding:6px 8px;">Komponen RPL</th>
+            <th style="width:68%; text-align:left; background:#e5e7eb; padding:6px 8px;">Uraian Rencana Pelaksanaan Layanan</th>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">1</td>
-            <td style="font-weight:bold;">Dimensi Profil Lulusan (8 Dimensi)</td>
-            <td>${dimensiHtml}</td>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">1</td>
+            <td style="font-weight:bold; padding:6px 8px;">Dimensi Profil Lulusan</td>
+            <td style="padding:6px 8px; line-height:1.7;">${dimensiHtml}</td>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">2</td>
-            <td style="font-weight:bold;">Prinsip Pembelajaran Mendalam</td>
-            <td>${prinsipHtml}</td>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">2</td>
+            <td style="font-weight:bold; padding:6px 8px;">Prinsip Pembelajaran Mendalam</td>
+            <td style="padding:6px 8px; line-height:1.7;">${prinsipHtml}</td>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">3</td>
-            <td style="font-weight:bold;">Capaian Layanan (CL) SKKPD</td>
-            <td>${nl2br(cl)}</td>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">3</td>
+            <td style="font-weight:bold; padding:6px 8px;">Capaian Layanan (CL)</td>
+            <td style="padding:6px 8px; line-height:1.55; text-align:justify;">${nl2br(cl)}</td>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">4</td>
-            <td style="font-weight:bold;">Alur Tujuan Layanan (ATL)</td>
-            <td>${nl2br(atl)}</td>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">4</td>
+            <td style="font-weight:bold; padding:6px 8px;">Alur Tujuan Layanan (ATL)</td>
+            <td style="padding:6px 8px; line-height:1.55; text-align:justify;">${nl2br(atl)}</td>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">5</td>
-            <td style="font-weight:bold;">Tujuan Layanan (KKO Taksonomi Bloom)</td>
-            <td>
-              <div style="font-weight:bold; margin-bottom:2px;">A. Tujuan Umum:</div>
-              <div style="margin-bottom:6px;">${nl2br(tujuanUmum)}</div>
-              <div style="font-weight:bold; margin-bottom:2px;">B. Tujuan Khusus:</div>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">5</td>
+            <td style="font-weight:bold; padding:6px 8px;">Tujuan Layanan (KKO Taksonomi Bloom)</td>
+            <td style="padding:6px 8px; line-height:1.55; text-align:justify;">
+              <div style="font-weight:bold; margin-bottom:3px;">A. Tujuan Umum:</div>
+              <div style="margin-bottom:8px;">${nl2br(tujuanUmum)}</div>
+              <div style="font-weight:bold; margin-bottom:3px;">B. Tujuan Khusus:</div>
               <div>${nl2br(tujuanKhusus)}</div>
             </td>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">6</td>
-            <td style="font-weight:bold;">Model, Metode & Media Layanan</td>
-            <td>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">6</td>
+            <td style="font-weight:bold; padding:6px 8px;">Model, Metode &amp; Media</td>
+            <td style="padding:6px 8px; line-height:1.6;">
               <div><strong>Model Layanan:</strong> ${escapeHtml(model)}</div>
               <div style="margin-top:3px;"><strong>Metode Layanan:</strong> ${escapeHtml(metode)}</div>
-              <div style="margin-top:3px;"><strong>Media & Alat:</strong> ${escapeHtml(media)}</div>
+              <div style="margin-top:3px;"><strong>Media &amp; Alat:</strong> ${escapeHtml(media)}</div>
             </td>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">7</td>
-            <td style="font-weight:bold;">Langkah-Langkah Kegiatan Layanan (Sintaks Deep Learning)</td>
-            <td>
-              <div style="font-weight:bold; background:#f3f4f6; padding:3px 6px; margin-bottom:4px;">A. Tahap Awal / Pendahuluan (± 10 Menit)</div>
-              <div style="margin-bottom:8px;">${nl2br(kegAwal)}</div>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">7</td>
+            <td style="font-weight:bold; padding:6px 8px;">Langkah-Langkah Kegiatan Layanan</td>
+            <td style="padding:6px 8px; line-height:1.55; text-align:justify;">
+              <div style="font-weight:bold; background:#f3f4f6; padding:4px 8px; margin-bottom:6px; border-left:3px solid #6366f1;">A. Tahap Awal / Pendahuluan &mdash; &plusmn; 10 menit</div>
+              <div style="margin-bottom:10px;">${formatMateriHtml(kegAwal)}</div>
 
-              <div style="font-weight:bold; background:#f3f4f6; padding:3px 6px; margin-bottom:4px;">B. Tahap Inti / Kerja: Memahami, Mengaplikasi, Merefleksi (± 25 Menit)</div>
-              <div style="margin-bottom:8px;">${nl2br(kegInti)}</div>
+              <div style="font-weight:bold; background:#f3f4f6; padding:4px 8px; margin-bottom:6px; border-left:3px solid #6366f1;">B. Tahap Inti / Kerja (Memahami, Mengaplikasi, Merefleksi) &mdash; &plusmn; 25 menit</div>
+              <div style="margin-bottom:10px;">${formatMateriHtml(kegInti)}</div>
 
-              <div style="font-weight:bold; background:#f3f4f6; padding:3px 6px; margin-bottom:4px;">C. Tahap Penutup & Tindak Lanjut (± 10 Menit)</div>
-              <div>${nl2br(kegPenutup)}</div>
+              <div style="font-weight:bold; background:#f3f4f6; padding:4px 8px; margin-bottom:6px; border-left:3px solid #6366f1;">C. Tahap Penutup &amp; Tindak Lanjut &mdash; &plusmn; 10 menit</div>
+              <div>${formatMateriHtml(kegPenutup)}</div>
             </td>
           </tr>
           <tr>
-            <td style="text-align:center; font-weight:bold;">8</td>
-            <td style="font-weight:bold;">Rencana Asesmen Layanan</td>
-            <td>
-              <div><strong>1. Asesmen Awal (Diagnostik):</strong> ${escapeHtml(document.getElementById("asesmen-model-1").value)} (${escapeHtml(document.getElementById("asesmen-jumlah-1").value)} butir soal) – terlampir.</div>
-              <div style="margin-top:3px;"><strong>2. Asesmen Formatif (Proses):</strong> Observasi keterlibatan, penalaran kritis, kolaborasi & LKPD – terlampir.</div>
-              <div style="margin-top:3px;"><strong>3. Asesmen Sumatif (Hasil):</strong> ${escapeHtml(document.getElementById("asesmen-model-2").value)} (${escapeHtml(document.getElementById("asesmen-jumlah-2").value)} butir soal) – terlampir.</div>
+            <td style="text-align:center; font-weight:bold; padding:6px 8px;">8</td>
+            <td style="font-weight:bold; padding:6px 8px;">Rencana Asesmen</td>
+            <td style="padding:6px 8px; line-height:1.6;">
+              <div><strong>1. Asesmen Awal (Diagnostik):</strong> ${escapeHtml(document.getElementById("asesmen-model-1").value)} (${escapeHtml(document.getElementById("asesmen-jumlah-1").value)} butir) &mdash; <em>terlampir pada Lampiran 2A</em>.</div>
+              <div style="margin-top:4px;"><strong>2. Asesmen Formatif (Proses):</strong> Observasi keterlibatan, penalaran kritis, kolaborasi &amp; penyelesaian LKPD &mdash; <em>terlampir pada Lampiran 2B</em>.</div>
+              <div style="margin-top:4px;"><strong>3. Asesmen Sumatif (Hasil):</strong> ${escapeHtml(document.getElementById("asesmen-model-2").value)} (${escapeHtml(document.getElementById("asesmen-jumlah-2").value)} butir) &mdash; <em>terlampir pada Lampiran 2C</em>.</div>
             </td>
           </tr>
         </table>
@@ -3672,12 +3764,14 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
         <!-- LAMPIRAN 1: URAIAN MATERI LAYANAN                               -->
         <!-- =============================================================== -->
         <div class="page-break">
-          <div style="font-weight:bold; font-size:11.5pt; text-decoration:underline; margin-bottom:6px;">
-            LAMPIRAN 1: URAIAN MATERI LAYANAN BIMBINGAN DAN KONSELING
+          <div style="text-align:center; font-weight:bold; font-size:12pt; text-decoration:underline; margin-bottom:8px;">
+            LAMPIRAN 1: URAIAN MATERI LAYANAN
           </div>
-          <div style="font-weight:bold; margin-bottom:8px;">Topik / Judul: ${escapeHtml(ctx.judul)}</div>
-          <div style="border:1px solid #000000; padding:10px 12px; text-align:justify;">
-            ${nl2br(materi)}
+          <div style="font-weight:bold; margin-bottom:8px; padding:5px 8px; background:#f3f4f6; border-left:3px solid #6366f1;">
+            Topik / Judul: ${escapeHtml(ctx.judul)}
+          </div>
+          <div style="padding:4px 4px; text-align:justify; line-height:1.6;">
+            ${formatMateriHtml(materi)}
           </div>
         </div>
 
@@ -3685,29 +3779,29 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
         <!-- LAMPIRAN 2: INSTRUMEN ASESMEN (AWAL, FORMATIF & SUMATIF)        -->
         <!-- =============================================================== -->
         <div class="page-break">
-          <div style="font-weight:bold; font-size:11.5pt; text-decoration:underline; margin-bottom:8px;">
-            LAMPIRAN 2: INSTRUMEN ASESMEN LAYANAN (AWAL, FORMATIF & SUMATIF)
+          <div style="text-align:center; font-weight:bold; font-size:12pt; text-decoration:underline; margin-bottom:10px;">
+            LAMPIRAN 2: INSTRUMEN ASESMEN LAYANAN
           </div>
 
-          <div style="font-weight:bold; background:#e5e7eb; border:1px solid #000; padding:5px 8px;">
+          <div style="font-weight:bold; background:#e5e7eb; border:1px solid #000; padding:6px 10px; margin-top:8px;">
             A. INSTRUMEN ASESMEN AWAL (DIAGNOSTIK)
           </div>
-          <div style="border:1px solid #000; border-top:none; padding:8px 10px; margin-bottom:10px;">
-            ${nl2br(asesmenAwal)}
+          <div style="border:1px solid #000; border-top:none; padding:10px 12px; margin-bottom:14px; min-height:80px;">
+            ${formatSoalHtml(asesmenAwal, { answerLines: 3 })}
           </div>
 
-          <div style="font-weight:bold; background:#e5e7eb; border:1px solid #000; padding:5px 8px;">
-            B. INSTRUMEN ASESMEN FORMATIF (EVALUASI PROSES LAYANAN)
+          <div style="font-weight:bold; background:#e5e7eb; border:1px solid #000; padding:6px 10px;">
+            B. INSTRUMEN ASESMEN FORMATIF (OBSERVASI PROSES)
           </div>
-          <div style="border:1px solid #000; border-top:none; padding:8px 10px; margin-bottom:10px;">
-            ${nl2br(asesmenFormatif)}
+          <div style="border:1px solid #000; border-top:none; padding:10px 12px; margin-bottom:14px; min-height:80px;">
+            ${formatSoalHtml(asesmenFormatif, { withAnswerSpace: false })}
           </div>
 
-          <div style="font-weight:bold; background:#e5e7eb; border:1px solid #000; padding:5px 8px;">
-            C. INSTRUMEN ASESMEN SUMATIF (EVALUASI HASIL LAYANAN)
+          <div style="font-weight:bold; background:#e5e7eb; border:1px solid #000; padding:6px 10px;">
+            C. INSTRUMEN ASESMEN SUMATIF (EVALUASI HASIL)
           </div>
-          <div style="border:1px solid #000; border-top:none; padding:8px 10px;">
-            ${nl2br(asesmenSumatif)}
+          <div style="border:1px solid #000; border-top:none; padding:10px 12px; min-height:80px;">
+            ${formatSoalHtml(asesmenSumatif, { answerLines: 5 })}
           </div>
         </div>
 
@@ -3715,11 +3809,11 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
         <!-- LAMPIRAN 3: LEMBAR KERJA PESERTA DIDIK (LKPD)                   -->
         <!-- =============================================================== -->
         <div class="page-break">
-          <div style="font-weight:bold; font-size:11.5pt; text-decoration:underline; margin-bottom:8px;">
+          <div style="text-align:center; font-weight:bold; font-size:12pt; text-decoration:underline; margin-bottom:10px;">
             LAMPIRAN 3: LEMBAR KERJA PESERTA DIDIK (LKPD)
           </div>
-          <div style="border:1.5px solid #000000; padding:10px 12px;">
-            ${nl2br(lkpd)}
+          <div style="border:1.5px solid #000000; padding:12px 14px; min-height:120px;">
+            ${formatSoalHtml(lkpd, { answerLines: 4 })}
           </div>
         </div>
 
@@ -3727,11 +3821,11 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
         <!-- LAMPIRAN 4: KUNCI JAWABAN & PEDOMAN PENSKORAN                   -->
         <!-- =============================================================== -->
         <div class="page-break">
-          <div style="font-weight:bold; font-size:11.5pt; text-decoration:underline; margin-bottom:8px;">
-            LAMPIRAN 4: KUNCI JAWABAN & PEDOMAN PENSKORAN (ASESMEN & LKPD)
+          <div style="text-align:center; font-weight:bold; font-size:12pt; text-decoration:underline; margin-bottom:10px;">
+            LAMPIRAN 4: KUNCI JAWABAN &amp; PEDOMAN PENSKORAN
           </div>
-          <div style="border:1.5px solid #000000; padding:10px 12px;">
-            ${nl2br(kunciJawaban)}
+          <div style="border:1.5px solid #000000; padding:12px 14px; min-height:120px;">
+            ${formatSoalHtml(kunciJawaban, { withAnswerSpace: false })}
           </div>
           ${buildTandaTanganHtml()}
         </div>
@@ -3744,48 +3838,367 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
     // =========================================================================
     // 9. EXPORT KE MICROSOFT WORD (.DOC) & UTILITAS NOTIFIKASI
     // =========================================================================
+    // CATATAN PENTING: Word memiliki dukungan CSS yang terbatas dibanding browser.
+    // Untuk memastikan hasil ekspor Word rapi dan sesuai preview, kita bangun
+    // ulang HTML dari sumber data (bukan dari print-area.innerHTML) dengan style
+    // yang spesifik kompatibel untuk Word:
+    //   - Semua style inline (bukan class) karena Word sering mengabaikan <style>
+    //   - Gunakan <br clear=all> + <div style="page-break-before:always"> untuk
+    //     page break yang dikenali Word
+    //   - Tabel border dideklarasikan via inline style di setiap <td>/<th>
+    //   - Background color memakai atribut bgcolor + style background
     function downloadWordDoc() {
-      const contentHtml = document.getElementById("print-area").innerHTML;
-      const judul = (document.getElementById("rpl-final-judul").value || "RPL_BK").replace(/[^a-zA-Z0-9\s]/g, "").trim().replace(/\s+/g, "_");
+      // Ambil data dari textarea (sumber terpercaya)
+      const ctx = getSelectedCoreContext();
+      const judul = (document.getElementById("rpl-final-judul").value || "RPL_BK")
+        .replace(/[^a-zA-Z0-9\s]/g, "").trim().replace(/\s+/g, "_");
 
-      const wordDocument = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office'
-              xmlns:w='urn:schemas-microsoft-com:office:word'
-              xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset="utf-8">
-          <title>RPL BK - ${judul}</title>
-          <style>
-            @page {
-              size: A4 portrait;
-              margin: 1.5cm 1.5cm 1.5cm 2cm;
+      const cl = document.getElementById("rpl-cl").value;
+      const atl = document.getElementById("rpl-atl").value;
+      const tujuanUmum = document.getElementById("rpl-tujuan-umum").value;
+      const tujuanKhusus = document.getElementById("rpl-tujuan-khusus").value;
+      const model = document.getElementById("rpl-model").value;
+      const metode = document.getElementById("rpl-metode").value;
+      const media = document.getElementById("rpl-media").value;
+      const materi = document.getElementById("rpl-materi").value;
+      const kegAwal = document.getElementById("rpl-kegiatan-awal").value;
+      const kegInti = document.getElementById("rpl-kegiatan-inti").value;
+      const kegPenutup = document.getElementById("rpl-kegiatan-penutup").value;
+      const asesmenAwal = document.getElementById("rpl-asesmen-awal").value;
+      const asesmenFormatif = document.getElementById("rpl-asesmen-formatif").value;
+      const asesmenSumatif = document.getElementById("rpl-asesmen-sumatif").value;
+      const lkpd = document.getElementById("rpl-lkpd").value;
+      const kunciJawaban = document.getElementById("rpl-kunci-jawaban").value;
+
+      const selectedDimensi = Array.from(document.querySelectorAll(".dimensi-profil-cb:checked")).map((cb) => cb.value);
+      const selectedPrinsip = Array.from(document.querySelectorAll(".prinsip-dl:checked")).map((cb) => cb.value);
+      const dimensiStr = selectedDimensi.length ? selectedDimensi.join("    |    ") : "Penalaran Kritis    |    Kemandirian    |    Komunikasi";
+      const prinsipStr = selectedPrinsip.length ? selectedPrinsip.join("    |    ") : "Berkesadaran (Mindful)    |    Bermakna (Meaningful)    |    Menggembirakan (Joyful)";
+
+      // Helper: konversi teks multi-baris jadi paragraf Word-friendly
+      const para = (text) => {
+        if (!text) return "<p>&nbsp;</p>";
+        return String(text).split(/\r?\n/).map(l => {
+          const t = l.trim();
+          if (!t) return "";
+          return `<p style="margin:4px 0; line-height:1.5; text-align:justify;">${escapeHtml(t)}</p>`;
+        }).join("");
+      };
+
+      // Helper: materi/sintaks (heading A/B/C + numbered list + paragraf)
+      const materiPara = (text) => {
+        if (!text || !text.trim()) return "<p>&nbsp;</p>";
+        const lines = String(text).split(/\r?\n/);
+        const out = [];
+        let inList = false;
+        const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+        for (const raw of lines) {
+          const t = raw.trim();
+          if (!t) { closeList(); continue; }
+          if (/^[A-C]\.\s/.test(t) || /^Tahap (Awal|Inti|Penutup)/.test(t) || /^BAGIAN\s+[A-Z]/.test(t)) {
+            closeList();
+            out.push(`<p style="margin:8px 0 4px 0; font-weight:bold; font-size:11pt;">${escapeHtml(t)}</p>`);
+            continue;
+          }
+          if (/^\d+\.\s/.test(t) && t.length < 200) {
+            if (!inList) { out.push('<ul style="margin:4px 0 4px 24px;">'); inList = true; }
+            out.push(`<li style="margin-bottom:3px; line-height:1.5; text-align:justify;">${escapeHtml(t.replace(/^\d+\.\s/, ""))}</li>`);
+            continue;
+          }
+          if (/^[-•]\s/.test(t)) {
+            if (!inList) { out.push('<ul style="margin:4px 0 4px 24px;">'); inList = true; }
+            out.push(`<li style="margin-bottom:3px; line-height:1.5; text-align:justify;">${escapeHtml(t.replace(/^[-•]\s/, ""))}</li>`);
+            continue;
+          }
+          closeList();
+          out.push(`<p style="margin:4px 0; line-height:1.5; text-align:justify;">${escapeHtml(t)}</p>`);
+        }
+        closeList();
+        return out.join("");
+      };
+
+      // Helper: soal format Word-friendly (tiap soal punya ruang jawaban)
+      const soalPara = (text, opts) => {
+        opts = opts || {};
+        const answerLines = opts.answerLines || 0;
+        const withAnswerSpace = opts.withAnswerSpace !== false && answerLines > 0;
+        if (!text || !text.trim()) return "<p>&nbsp;</p>";
+        const lines = String(text).split(/\r?\n/);
+        const out = [];
+        let inQuestion = false;
+        let isMultiChoice = false;
+        let isLikertOrChecklist = false;
+        let hasInlineAnswer = false;
+        const flushAnswerSpace = () => {
+          if (!withAnswerSpace) return;
+          if (inQuestion && !isMultiChoice && !isLikertOrChecklist && !hasInlineAnswer) {
+            // Ruang jawaban: beberapa baris garis bawah
+            for (let i = 0; i < answerLines; i++) {
+              out.push('<p style="margin:8px 0 0 18px; border-bottom:1px dotted #444; line-height:1.8;">&nbsp;</p>');
             }
-            body {
-              font-family: "Times New Roman", Times, serif;
-              font-size: 11.5pt;
-              line-height: 1.4;
-              color: #000000;
-            }
-            table {
-              width: 100%;
-              border-collapse: collapse;
-            }
-            .rpl-bordered-table th,
-            .rpl-bordered-table td {
-              border: 1px solid #000000;
-              padding: 5px 7px;
-              vertical-align: top;
-            }
-            .page-break {
-              page-break-before: always;
-            }
-          </style>
-        </head>
-        <body>
-          ${contentHtml}
-        </body>
-        </html>
-      `;
+          }
+          if (inQuestion && isLikertOrChecklist) {
+            out.push('<p style="margin:4px 0 0 18px;">Jawaban: ____________________</p>');
+          }
+        };
+
+        for (const raw of lines) {
+          const t = raw.trim();
+          if (!t) { continue; } // skip empty lines
+          // Header instruksi
+          if (/^(Bentuk Instrumen|Petunjuk|JUDUL|Identitas|BAGIAN|Aspek yang Diamati|Kategori|Rumus|A\.\s|B\.\s|C\.\s|---|====)/i.test(t) || /^[-=]{6,}/.test(t)) {
+            flushAnswerSpace();
+            inQuestion = false;
+            out.push(`<p style="margin:8px 0 4px 0; font-weight:bold; background:#f1f5f9; padding:4px 8px; border-left:3px solid #6366f1;">${escapeHtml(t)}</p>`);
+            continue;
+          }
+          // Baris soal "1. ..."
+          if (/^\d+\.\s/.test(t)) {
+            flushAnswerSpace();
+            inQuestion = true;
+            isMultiChoice = false;
+            isLikertOrChecklist = false;
+            hasInlineAnswer = /\.{5,}|_{3,}|……………………|………/.test(t);
+            if (/\[\s*\(?\s*1\s*\)?\s*Sangat|\(1\)\s*Sangat/i.test(t)) isLikertOrChecklist = true;
+            if (/\[\s*Ya\s*\/\s*Tidak\s*\]/i.test(t)) isLikertOrChecklist = true;
+            out.push(`<p style="margin:10px 0 4px 0; line-height:1.55; text-align:justify;">${escapeHtml(t)}</p>`);
+            continue;
+          }
+          // Opsi pilihan ganda "A. ... / B. ..."
+          if (/^[A-Da-d][.)]\s/.test(t) && inQuestion) {
+            isMultiChoice = true;
+            out.push(`<p style="margin:2px 0 2px 24px; line-height:1.6;">${escapeHtml(t)}</p>`);
+            continue;
+          }
+          // Baris Likert / checklist
+          if (inQuestion && (/\[\s*\(?\s*1\s*\)?\s*Sangat|\(1\)\s*Sangat/i.test(t) || /\[\s*Ya\s*\/\s*Tidak\s*\]/i.test(t))) {
+            isLikertOrChecklist = true;
+            out.push(`<p style="margin:4px 0 2px 24px; line-height:1.6;">${escapeHtml(t)}</p>`);
+            continue;
+          }
+          // Baris pelengkap / paragraf biasa
+          if (inQuestion) {
+            // Tambahkan sebagai lanjutan soal
+            out.push(`<p style="margin:2px 0; line-height:1.55; text-align:justify;">${escapeHtml(t)}</p>`);
+          } else {
+            out.push(`<p style="margin:4px 0; line-height:1.55; text-align:justify;">${escapeHtml(t)}</p>`);
+          }
+        }
+        flushAnswerSpace();
+        return out.join("");
+      };
+
+      // Helper: tabel border Word-compatible (inline styles di tiap cell)
+      const TD_LABEL = ' style="border:1px solid #000; padding:5px 8px; font-weight:bold; background-color:#F3F4F6; width:24%;"';
+      const TD_VALUE = ' style="border:1px solid #000; padding:5px 8px; width:26%;"';
+      const TD_LABEL_WIDE = ' style="border:1px solid #000; padding:5px 8px; font-weight:bold; background-color:#F3F4F6;"';
+      const TD_VALUE_WIDE = ' style="border:1px solid #000; padding:5px 8px;" colspan="3"';
+      const TH_CELL = ' style="border:1px solid #000; padding:6px 8px; background-color:#E5E7EB; font-weight:bold; text-align:center;"';
+
+      // Bangun dokumen Word
+      const wordDocument = `<!DOCTYPE html>
+<html xmlns:o='urn:schemas-microsoft-com:office:office'
+      xmlns:w='urn:schemas-microsoft-com:office:word'
+      xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+  <meta charset="utf-8">
+  <title>RPL BK - ${escapeHtml(judul)}</title>
+  <!--[if gte mso 9]>
+  <xml>
+    <w:WordDocument>
+      <w:View>Print</w:View>
+      <w:Zoom>100</w:Zoom>
+      <w:DoNotOptimizeForBrowser/>
+    </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 1.5cm 1.5cm 1.5cm 2cm;
+      mso-page-orientation: portrait;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11.5pt;
+      line-height: 1.4;
+      color: #000000;
+      mso-line-height-rule: exactly;
+    }
+    table { border-collapse: collapse; }
+    div.page-break { page-break-before: always; mso-page-break-before: always; }
+    p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+<!-- ============ KOP SURAT ============ -->
+${buildKopSuratHtmlForWord()}
+
+<!-- ============ JUDUL UTAMA ============ -->
+<p style="text-align:center; font-size:13pt; font-weight:bold; text-decoration:underline; margin:8px 0 2px 0; line-height:1.3;">
+  RENCANA PELAKSANAAN LAYANAN (RPL)<br>BIMBINGAN DAN KONSELING
+</p>
+<p style="text-align:center; font-size:10.5pt; font-weight:bold; margin:2px 0;">
+  PENDEKATAN PEMBELAJARAN MENDALAM (DEEP LEARNING) &mdash; KURIKULUM MERDEKA
+</p>
+<p style="text-align:center; font-size:10pt; margin:2px 0 12px 0;">
+  Tahun Pelajaran: ${escapeHtml(schoolData.tahun || "2026/2027")}
+</p>
+
+<!-- ============ TABEL IDENTITAS ============ -->
+<table border="1" cellspacing="0" cellpadding="0" style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+  <tr>
+    <td${TD_LABEL}>Satuan Pendidikan</td>
+    <td${TD_VALUE}>${escapeHtml(schoolData.namaSekolah)}</td>
+    <td${TD_LABEL}>Jenjang / Kelas</td>
+    <td${TD_VALUE}>${escapeHtml(ctx.jenjang)} / ${escapeHtml(ctx.kelas)}</td>
+  </tr>
+  <tr>
+    <td${TD_LABEL}>Komponen Layanan</td>
+    <td${TD_VALUE}>${escapeHtml(ctx.komponen)}</td>
+    <td${TD_LABEL}>Bidang Layanan</td>
+    <td${TD_VALUE}>Bidang ${escapeHtml(ctx.bidang)}</td>
+  </tr>
+  <tr>
+    <td${TD_LABEL}>Jenis Layanan</td>
+    <td${TD_VALUE}>${escapeHtml(ctx.jenis)}</td>
+    <td${TD_LABEL}>Fungsi Layanan</td>
+    <td${TD_VALUE}>${escapeHtml(ctx.fungsi)}</td>
+  </tr>
+  <tr>
+    <td${TD_LABEL}>Alokasi Waktu</td>
+    <td${TD_VALUE}>${escapeHtml(ctx.waktu)}</td>
+    <td${TD_LABEL}>Pertemuan ke-</td>
+    <td${TD_VALUE}>1 (satu) dari ... pertemuan RPL</td>
+  </tr>
+  <tr>
+    <td${TD_LABEL}>Aspek Perkembangan (SKKPD)</td>
+    <td${TD_VALUE_WIDE}>${escapeHtml(ctx.aspek)}</td>
+  </tr>
+  <tr>
+    <td${TD_LABEL}>Tema Layanan</td>
+    <td${TD_VALUE_WIDE}>${escapeHtml(ctx.tema)}</td>
+  </tr>
+  <tr>
+    <td${TD_LABEL}>Topik / Judul Layanan</td>
+    <td${TD_VALUE_WIDE} style="border:1px solid #000; padding:5px 8px; font-weight:bold;" colspan="3">${escapeHtml(ctx.judul)}</td>
+  </tr>
+</table>
+
+<!-- ============ TABEL KOMPONEN INTI ============ -->
+<table border="1" cellspacing="0" cellpadding="0" style="width:100%; border-collapse:collapse;">
+  <tr>
+    <th${TH_CELL} style="width:5%;">No</th>
+    <th${TH_CELL} style="width:27%; text-align:left;">Komponen RPL</th>
+    <th${TH_CELL} style="width:68%; text-align:left;">Uraian Rencana Pelaksanaan Layanan</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">1</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Dimensi Profil Lulusan</td>
+    <td style="border:1px solid #000; padding:6px 8px;">${escapeHtml(dimensiStr)}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">2</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Prinsip Pembelajaran Mendalam</td>
+    <td style="border:1px solid #000; padding:6px 8px;">${escapeHtml(prinsipStr)}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">3</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Capaian Layanan (CL)</td>
+    <td style="border:1px solid #000; padding:6px 8px;">${para(cl)}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">4</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Alur Tujuan Layanan (ATL)</td>
+    <td style="border:1px solid #000; padding:6px 8px;">${para(atl)}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">5</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Tujuan Layanan (KKO Bloom)</td>
+    <td style="border:1px solid #000; padding:6px 8px;">
+      <p style="margin:0 0 3px 0; font-weight:bold;">A. Tujuan Umum:</p>
+      ${para(tujuanUmum)}
+      <p style="margin:6px 0 3px 0; font-weight:bold;">B. Tujuan Khusus:</p>
+      ${para(tujuanKhusus)}
+    </td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">6</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Model, Metode &amp; Media</td>
+    <td style="border:1px solid #000; padding:6px 8px;">
+      <p style="margin:2px 0;"><b>Model Layanan:</b> ${escapeHtml(model)}</p>
+      <p style="margin:2px 0;"><b>Metode Layanan:</b> ${escapeHtml(metode)}</p>
+      <p style="margin:2px 0;"><b>Media &amp; Alat:</b> ${escapeHtml(media)}</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">7</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Langkah-Langkah Kegiatan Layanan</td>
+    <td style="border:1px solid #000; padding:6px 8px;">
+      <p style="margin:0 0 4px 0; font-weight:bold; background-color:#F3F4F6; padding:4px 8px; border-left:3px solid #6366F1;">A. Tahap Awal / Pendahuluan &mdash; &plusmn; 10 menit</p>
+      ${materiPara(kegAwal)}
+      <p style="margin:8px 0 4px 0; font-weight:bold; background-color:#F3F4F6; padding:4px 8px; border-left:3px solid #6366F1;">B. Tahap Inti / Kerja (Memahami, Mengaplikasi, Merefleksi) &mdash; &plusmn; 25 menit</p>
+      ${materiPara(kegInti)}
+      <p style="margin:8px 0 4px 0; font-weight:bold; background-color:#F3F4F6; padding:4px 8px; border-left:3px solid #6366F1;">C. Tahap Penutup &amp; Tindak Lanjut &mdash; &plusmn; 10 menit</p>
+      ${materiPara(kegPenutup)}
+    </td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:6px 8px; text-align:center; font-weight:bold;">8</td>
+    <td style="border:1px solid #000; padding:6px 8px; font-weight:bold;">Rencana Asesmen</td>
+    <td style="border:1px solid #000; padding:6px 8px;">
+      <p style="margin:2px 0;"><b>1. Asesmen Awal (Diagnostik):</b> ${escapeHtml(document.getElementById("asesmen-model-1").value)} (${escapeHtml(document.getElementById("asesmen-jumlah-1").value)} butir) &mdash; <i>terlampir pada Lampiran 2A</i>.</p>
+      <p style="margin:2px 0;"><b>2. Asesmen Formatif (Proses):</b> Observasi keterlibatan, penalaran kritis, kolaborasi &amp; LKPD &mdash; <i>terlampir pada Lampiran 2B</i>.</p>
+      <p style="margin:2px 0;"><b>3. Asesmen Sumatif (Hasil):</b> ${escapeHtml(document.getElementById("asesmen-model-2").value)} (${escapeHtml(document.getElementById("asesmen-jumlah-2").value)} butir) &mdash; <i>terlampir pada Lampiran 2C</i>.</p>
+    </td>
+  </tr>
+</table>
+
+${buildTandaTanganHtmlForWord()}
+
+<!-- ============ LAMPIRAN 1 ============ -->
+<div class="page-break"></div>
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 8px 0;">LAMPIRAN 1: URAIAN MATERI LAYANAN</p>
+<p style="font-weight:bold; background-color:#F3F4F6; padding:5px 8px; border-left:3px solid #6366F1; margin:0 0 8px 0;">Topik / Judul: ${escapeHtml(ctx.judul)}</p>
+${materiPara(materi)}
+
+<!-- ============ LAMPIRAN 2 ============ -->
+<div class="page-break"></div>
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0;">LAMPIRAN 2: INSTRUMEN ASESMEN LAYANAN</p>
+
+<p style="font-weight:bold; background-color:#E5E7EB; border:1px solid #000; padding:6px 10px; margin:8px 0 0 0;">A. INSTRUMEN ASESMEN AWAL (DIAGNOSTIK)</p>
+<div style="border:1px solid #000; border-top:none; padding:10px 12px; margin-bottom:14px;">
+  ${soalPara(asesmenAwal, { answerLines: 3 })}
+</div>
+
+<p style="font-weight:bold; background-color:#E5E7EB; border:1px solid #000; padding:6px 10px; margin:0;">B. INSTRUMEN ASESMEN FORMATIF (OBSERVASI PROSES)</p>
+<div style="border:1px solid #000; border-top:none; padding:10px 12px; margin-bottom:14px;">
+  ${soalPara(asesmenFormatif, { withAnswerSpace: false })}
+</div>
+
+<p style="font-weight:bold; background-color:#E5E7EB; border:1px solid #000; padding:6px 10px; margin:0;">C. INSTRUMEN ASESMEN SUMATIF (EVALUASI HASIL)</p>
+<div style="border:1px solid #000; border-top:none; padding:10px 12px;">
+  ${soalPara(asesmenSumatif, { answerLines: 5 })}
+</div>
+
+<!-- ============ LAMPIRAN 3 ============ -->
+<div class="page-break"></div>
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0;">LAMPIRAN 3: LEMBAR KERJA PESERTA DIDIK (LKPD)</p>
+<div style="border:1.5px solid #000; padding:12px 14px;">
+  ${soalPara(lkpd, { answerLines: 4 })}
+</div>
+
+<!-- ============ LAMPIRAN 4 ============ -->
+<div class="page-break"></div>
+<p style="text-align:center; font-size:12pt; font-weight:bold; text-decoration:underline; margin:0 0 10px 0;">LAMPIRAN 4: KUNCI JAWABAN &amp; PEDOMAN PENSKORAN</p>
+<div style="border:1.5px solid #000; padding:12px 14px;">
+  ${soalPara(kunciJawaban, { withAnswerSpace: false })}
+</div>
+${buildTandaTanganHtmlForWord()}
+
+</body>
+</html>`;
 
       const blob = new Blob(["\ufeff", wordDocument], { type: "application/msword;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -3796,7 +4209,66 @@ Hasilkan JSON dengan field: "asesmen_awal", "asesmen_formatif", "asesmen_sumatif
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showToast("File Microsoft Word (.doc) siap cetak berhasil diunduh!");
+      showToast("File Microsoft Word (.doc) rapih & siap cetak berhasil diunduh!");
+    }
+
+    // Helper khusus Word untuk kop surat — pakai inline style penuh
+    function buildKopSuratHtmlForWord() {
+      const instansiLines = (schoolData.instansi || "PEMERINTAH PROVINSI / DINAS PENDIDIKAN").split(/\r?\n/).map(l => escapeHtml(l.trim())).filter(Boolean);
+      const sekolah = escapeHtml(schoolData.namaSekolah || "NAMA SATUAN PENDIDIKAN");
+      const npsn = escapeHtml(schoolData.npsn || "");
+      const alamat = escapeHtml(schoolData.alamat || "");
+      const logoKiri = schoolData.logoKiri ? `<img src="${schoolData.logoKiri}" width="70" height="70" style="width:70px; height:70px; object-fit:contain;" />` : "";
+      const logoKanan = schoolData.logoKanan ? `<img src="${schoolData.logoKanan}" width="70" height="70" style="width:70px; height:70px; object-fit:contain;" />` : "";
+
+      const instansiHtml = instansiLines.map(l => `<div style="font-size:11pt; font-weight:bold; text-transform:uppercase;">${l}</div>`).join("");
+
+      return `<table border="0" cellspacing="0" cellpadding="0" style="width:100%; border-bottom:3px double #000; padding-bottom:6px; margin-bottom:12px;">
+  <tr>
+    <td style="width:80px; text-align:left; vertical-align:middle;">${logoKiri}</td>
+    <td style="text-align:center; vertical-align:middle;">
+      ${instansiHtml}
+      <div style="font-size:14pt; font-weight:bold; text-transform:uppercase; margin:2px 0;">${sekolah}</div>
+      ${npsn ? `<div style="font-size:9.5pt; font-weight:bold;">${npsn}</div>` : ""}
+      ${alamat ? `<div style="font-size:9pt; margin-top:2px;">${alamat}</div>` : ""}
+    </td>
+    <td style="width:80px; text-align:right; vertical-align:middle;">${logoKanan}</td>
+  </tr>
+</table>`;
+    }
+
+    // Helper khusus Word untuk blok tanda tangan
+    function buildTandaTanganHtmlForWord() {
+      const kota = escapeHtml(schoolData.kota || "Kota");
+      const tanggal = escapeHtml(schoolData.tanggal || ".................... 2026");
+      const kepsekNama = escapeHtml(schoolData.kepsekNama || "........................................");
+      const kepsekNip = escapeHtml(schoolData.kepsekNip || "NIP. ..............................");
+      const gurubkNama = escapeHtml(schoolData.gurubkNama || "........................................");
+      const gurubkNip = escapeHtml(schoolData.gurubkNip || "NIP. ..............................");
+      const sekolahNama = escapeHtml(schoolData.namaSekolah || "Sekolah");
+
+      return `<table border="0" cellspacing="0" cellpadding="0" style="width:100%; margin-top:24px;">
+  <tr>
+    <td style="width:52%; vertical-align:top; padding-right:8px;">
+      <p style="margin:0;">Mengetahui,</p>
+      <p style="margin:0;">Kepala ${sekolahNama}</p>
+      <p style="margin:0; line-height:1.6;">&nbsp;</p>
+      <p style="margin:0; line-height:1.6;">&nbsp;</p>
+      <p style="margin:0; line-height:1.6;">&nbsp;</p>
+      <p style="margin:0; font-weight:bold; text-decoration:underline;">${kepsekNama}</p>
+      <p style="margin:0;">${kepsekNip}</p>
+    </td>
+    <td style="width:48%; vertical-align:top; padding-left:8px;">
+      <p style="margin:0;">${kota}, ${tanggal}</p>
+      <p style="margin:0;">Guru Bimbingan dan Konseling</p>
+      <p style="margin:0; line-height:1.6;">&nbsp;</p>
+      <p style="margin:0; line-height:1.6;">&nbsp;</p>
+      <p style="margin:0; line-height:1.6;">&nbsp;</p>
+      <p style="margin:0; font-weight:bold; text-decoration:underline;">${gurubkNama}</p>
+      <p style="margin:0;">${gurubkNip}</p>
+    </td>
+  </tr>
+</table>`;
     }
 
     function showToast(message, type = "success") {
