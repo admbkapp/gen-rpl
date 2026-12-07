@@ -1080,8 +1080,28 @@
               <input type="password" id="cfg-supabase-key" placeholder="sb_publishable_..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Gemini API Key</label>
+              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Gemini API Key <span class="text-rose-500">*</span></label>
               <input type="password" id="cfg-gemini-key" placeholder="AIzaSy... atau AQ.Ab8RN6..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="button" id="btn-test-gemini-key" onclick="testGeminiApiKey()" class="mt-1.5 w-full bg-indigo-100 dark:bg-indigo-900/60 hover:bg-indigo-200 dark:hover:bg-indigo-900 text-indigo-900 dark:text-indigo-200 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-vial"></i> Tes API Key
+              </button>
+            </div>
+            <!-- BLOK INSTRUKSI PEMBAKAR API KEY GEMINI -->
+            <div class="md:col-span-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3 text-[11px] text-amber-900 dark:text-amber-200 space-y-1.5">
+              <div class="font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                CARA MENDAPATKAN & MENGINSTAL GEMINI API KEY (WAJIB jika tombol AI tidak berfungsi)
+              </div>
+              <ol class="list-decimal ml-5 space-y-0.5 leading-relaxed">
+                <li>Buka <strong>https://aistudio.google.com/apikey</strong> → login dengan akun Google.</li>
+                <li>Klik <strong>"Create API Key"</strong> → pilih project (atau buat project baru) → salin key yang muncul (format <code>AQ.Ab8RN6...</code> atau <code>AIzaSy...</code>).</li>
+                <li>Tempel key ke kolom <strong>"Gemini API Key"</strong> di atas pada panel ini.</li>
+                <li>Klik <strong>"Tes API Key"</strong> untuk memverifikasi key aktif & valid.</li>
+                <li>Jika tes SUKSES, klik <strong>"Simpan & Hubungkan"</strong>.</li>
+              </ol>
+              <div class="mt-1 pt-1 border-t border-amber-200/60 dark:border-amber-800/40">
+                <strong>Catatan keamanan:</strong> API key yang Anda simpan di sini disimpan di <em>localStorage browser</em> Superadmin (tidak terkirim ke server). Setiap browser guru perlu mengulang langkah yang sama, ATAU minta setiap guru login sebagai dirinya sendiri lalu minta Superadmin membagikan key via panel ini. <strong>JANGAN commit API key ke repository GitHub publik</strong> — Google akan otomatis menonaktifkan key yang ter-expose.
+              </div>
             </div>
             <div class="md:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-1">
               <span class="text-[11px] text-slate-500 dark:text-slate-400">
@@ -2746,7 +2766,7 @@
     async function callGeminiJson(promptText, responseSchemaObj) {
       const activeKey = getActiveGeminiApiKey();
       if (!activeKey) {
-        throw new Error("Gemini API Key belum diatur oleh Superadmin.");
+        throw new Error("Gemini API Key belum diatur. Login sebagai Superadmin → menu 'Kelola Akun' → 'Tampilkan / Ubah API' → isi kolom Gemini API Key → Simpan.");
       }
 
       // Model Gemini diperbarui: model lama (gemini-2.0-flash & gemini-2.5-flash)
@@ -2766,88 +2786,208 @@
         }
       };
 
+      // PENTING: Sejak pertengahan 2026, Google AI Studio mengeluarkan API key berformat
+      // "AQ.Ab8RN6..." (Authentication Key) sebagai pengganti format lama "AIzaSy...".
+      // Format AQ. TIDAK bisa dipakai dengan parameter URL ?key=... (akan return 401
+      // ACCESS_TOKEN_TYPE_UNSUPPORTED). Format AQ. WAJIB dipakai via HTTP header
+      // "x-goog-api-key". Untuk format AIzaSy..., kita tetap pertahankan fallback
+      // via query parameter agar backward-compatible.
+      const isAqFormat = activeKey.startsWith("AQ.");
+      const buildUrl = (modelName, useHeader) => {
+        const base = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
+        // Untuk format AQ., JANGAN sertakan ?key= sama sekali (cukup di header).
+        // Untuk format AIzaSy..., tetap pakai ?key= agar kompatibel dengan SDK lama.
+        if (useHeader) return base;
+        return `${base}?key=${encodeURIComponent(activeKey)}`;
+      };
+      const buildHeaders = (useHeader) => {
+        const h = { "Content-Type": "application/json" };
+        if (useHeader) h["x-goog-api-key"] = activeKey;
+        return h;
+      };
+
       let lastErrorMessage = "Gagal terhubung ke layanan Gemini AI.";
       let lastErrorStatus = 0;
-      const seenErrors = new Set();
+      let detectedDisabledKey = false;
 
       for (const modelName of modelsToTry) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
-        const delays = [600, 1200];
+        // Untuk format AQ., utamakan header; untuk AIzaSy..., utamakan query param.
+        const authStrategies = isAqFormat ? [true, false] : [false, true];
 
-        for (let attempt = 0; attempt <= delays.length; attempt++) {
-          try {
-            const response = await fetch(url, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload)
-            });
+        for (const useHeader of authStrategies) {
+          const url = buildUrl(modelName, useHeader);
+          const delays = [600, 1200];
 
-            if (!response.ok) {
-              let apiErrDetail = `HTTP ${response.status}`;
-              try {
-                const errJson = await response.json();
-                if (errJson?.error?.message) {
-                  apiErrDetail = errJson.error.message;
+          for (let attempt = 0; attempt <= delays.length; attempt++) {
+            try {
+              const response = await fetch(url, {
+                method: "POST",
+                headers: buildHeaders(useHeader),
+                body: JSON.stringify(payload)
+              });
+
+              if (!response.ok) {
+                let apiErrDetail = `HTTP ${response.status}`;
+                let errReason = "";
+                try {
+                  const errJson = await response.json();
+                  if (errJson?.error?.message) {
+                    apiErrDetail = errJson.error.message;
+                  }
+                  // Ambil reason: ACCESS_TOKEN_TYPE_UNSUPPORTED, API_KEY_INVALID, dll.
+                  const details = errJson?.error?.details || [];
+                  for (const d of details) {
+                    if (d?.reason) { errReason = d.reason; break; }
+                  }
+                } catch (_) {}
+
+                lastErrorStatus = response.status;
+                lastErrorMessage = apiErrDetail;
+
+                // Deteksi spesifik: API key ditolak/dinonaktifkan Google
+                // ACCESS_TOKEN_TYPE_UNSUPPORTED = format AQ. tidak dikenali/ditandai
+                // API_KEY_INVALID = key sudah di-disable Google (biasanya karena ter-expose di repo publik)
+                if (
+                  response.status === 401 ||
+                  errReason === "ACCESS_TOKEN_TYPE_UNSUPPORTED" ||
+                  errReason === "API_KEY_INVALID"
+                ) {
+                  detectedDisabledKey = true;
+                  // Coba strategi auth lain dulu sebelum melempar error final
+                  if (useHeader === true && isAqFormat) {
+                    // Sudah pakai header, coba query param sebagai upaya terakhir
+                    break;
+                  }
+                  throw new Error(
+                    "API Key Gemini DITOLAK (HTTP 401" +
+                    (errReason ? " - " + errReason : "") +
+                    "). Kemungkinan besar Google MENONAKTIFKAN key ini otomatis karena ter-expose di repository GitHub publik. " +
+                    "Solusi: 1) Buat API key baru di https://aistudio.google.com/apikey → 2) Login Superadmin → menu 'Kelola Akun' → 'Tampilkan / Ubah API' → tempel key baru → Simpan."
+                  );
                 }
-              } catch (_) {}
 
-              lastErrorStatus = response.status;
-              lastErrorMessage = apiErrDetail;
-              seenErrors.add(`${response.status}:${apiErrDetail}`);
-
-              // 401 / 403 = API key salah/blokir -> berhenti langsung, tidak perlu coba model lain
-              if (response.status === 401 || response.status === 403) {
-                throw new Error(`API Key Gemini ditolak (HTTP ${response.status}: ${apiErrDetail}). Periksa kembali API Key pada panel Konfigurasi Superadmin.`);
-              }
-
-              // 400 = bisa berupa "User location is not supported" atau request body salah.
-              // Untuk "location not supported" kita berhenti karena semua model akan gagal sama.
-              if (response.status === 400) {
-                if (/location is not supported|region|negara|lokasi/i.test(apiErrDetail)) {
-                  throw new Error("Lokasi pengguna tidak didukung oleh Gemini AI (" + apiErrDetail + "). Coba akses aplikasi dari jaringan/region yang didukung Google AI Studio.");
+                if (response.status === 403) {
+                  throw new Error(
+                    "Akses Gemini diblokir (HTTP 403: " + apiErrDetail + "). " +
+                    "Periksa API restriction di Google Cloud Console → pastikan 'Generative Language API' / 'Gemini API' diizinkan, " +
+                    "dan Application restriction menyertakan URL GitHub Pages Anda."
+                  );
                 }
-                // 400 lain (mis. schema) -> lempar spesifik
-                throw new Error("Permintaan ditolak Gemini (HTTP 400): " + apiErrDetail);
+
+                // 400 = bisa "User location is not supported" atau request body salah.
+                if (response.status === 400) {
+                  if (/location is not supported|region|negara|lokasi/i.test(apiErrDetail)) {
+                    throw new Error("Lokasi pengguna tidak didukung oleh Gemini AI (" + apiErrDetail + "). Coba akses aplikasi dari jaringan/region yang didukung Google AI Studio (Indonesia umumnya didukung).");
+                  }
+                  throw new Error("Permintaan ditolak Gemini (HTTP 400): " + apiErrDetail);
+                }
+
+                // 404 = model tidak tersedia -> langsung lanjut ke model berikutnya tanpa retry
+                if (response.status === 404) {
+                  break;
+                }
+
+                // 429 / 5xx -> retry dengan delay
+                throw new Error(apiErrDetail);
               }
 
-              // 404 = model tidak tersedia -> langsung lanjut ke model berikutnya tanpa retry
-              if (response.status === 404) {
-                break;
+              const result = await response.json();
+              const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (!rawText) throw new Error("Respons AI kosong");
+
+              const cleanedJson = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+              return JSON.parse(cleanedJson);
+            } catch (err) {
+              lastErrorMessage = err.message || lastErrorMessage;
+
+              // Hentikan total untuk error yang tidak akan sembuh walau ganti model/auth
+              if (
+                lastErrorMessage.includes("API Key Gemini DITOLAK") ||
+                lastErrorMessage.includes("Akses Gemini diblokir") ||
+                lastErrorMessage.includes("Lokasi pengguna tidak didukung") ||
+                lastErrorMessage.includes("Permintaan ditolak Gemini")
+              ) {
+                throw err;
               }
 
-              // 429 / 5xx -> retry dengan delay
-              throw new Error(apiErrDetail);
+              if (attempt === delays.length) break;
+              await new Promise((r) => setTimeout(r, delays[attempt]));
             }
-
-            const result = await response.json();
-            const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (!rawText) throw new Error("Respons AI kosong");
-
-            const cleanedJson = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-            return JSON.parse(cleanedJson);
-          } catch (err) {
-            lastErrorMessage = err.message || lastErrorMessage;
-
-            // Hentikan total untuk error yang tidak akan sembuh walau ganti model
-            if (
-              lastErrorMessage.includes("API Key Gemini ditolak") ||
-              lastErrorMessage.includes("Lokasi pengguna tidak didukung") ||
-              lastErrorMessage.includes("Permintaan ditolak Gemini")
-            ) {
-              throw err;
-            }
-
-            if (attempt === delays.length) break;
-            await new Promise((r) => setTimeout(r, delays[attempt]));
           }
+          // Jika strategi auth ini menyebabkan detectedDisabledKey, coba strategi berikutnya dulu
+          if (detectedDisabledKey && useHeader === true && isAqFormat) continue;
         }
       }
 
-      // Jika sampai di sini berarti semua model sudah dicoba dan gagal (umumnya 404/429/5xx)
+      // Jika sampai di sini berarti semua model + strategi sudah dicoba dan gagal
+      if (detectedDisabledKey) {
+        throw new Error(
+          "API Key Gemini tidak dikenali Google (semua metode auth sudah dicoba). " +
+          "Kemungkinan besar key sudah DINONAKTIFKAN Google karena ter-expose di repository GitHub publik. " +
+          "Buat API key baru di https://aistudio.google.com/apikey lalu set via panel Superadmin."
+        );
+      }
       if (lastErrorStatus === 404) {
         throw new Error("Semua model Gemini yang dicoba sudah tidak tersedia (404). Perbarui daftar model di kode aplikasi.");
       }
       throw new Error(lastErrorMessage);
+    }
+
+    // =========================================================================
+    // 6B. TES KONEKSI GEMINI API KEY (untuk panel Superadmin)
+    // =========================================================================
+    async function testGeminiApiKey() {
+      if (!currentUser || currentUser.role !== "superadmin") return;
+      const keyToTest = (document.getElementById("cfg-gemini-key").value || "").trim() || getActiveGeminiApiKey();
+      if (!keyToTest) {
+        showToast("Isi dulu Gemini API Key pada kolom di atas.", "error");
+        return;
+      }
+
+      const btnTest = document.getElementById("btn-test-gemini-key");
+      if (btnTest) {
+        btnTest.disabled = true;
+        btnTest.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Menguji...';
+      }
+
+      const isAq = keyToTest.startsWith("AQ.");
+      const url = isAq
+        ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+        : "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(keyToTest);
+      const headers = { "Content-Type": "application/json" };
+      if (isAq) headers["x-goog-api-key"] = keyToTest;
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ contents: [{ parts: [{ text: "Balas dengan satu kata: OK" }] }] })
+        });
+        const j = await res.json();
+        if (res.ok && j?.candidates?.[0]?.content?.parts?.[0]?.text) {
+          const txt = j.candidates[0].content.parts[0].text.slice(0, 40);
+          showToast("SUKSES! API Key valid. Respons AI: \"" + txt + "...\"");
+        } else {
+          const msg = j?.error?.message || ("HTTP " + res.status);
+          const reason = (j?.error?.details || []).find((d) => d?.reason)?.reason || "";
+          let hint = "";
+          if (res.status === 401 || reason === "ACCESS_TOKEN_TYPE_UNSUPPORTED" || reason === "API_KEY_INVALID") {
+            hint = " | KEY DITOLAK/DINONAKTIFKAN Google. Buat key baru di https://aistudio.google.com/apikey";
+          } else if (res.status === 400 && /location/i.test(msg)) {
+            hint = " | Region tidak didukung. Coba dari jaringan lain.";
+          } else if (res.status === 403) {
+            hint = " | Cek API restriction di Google Cloud Console (izinkan Generative Language API & URL GitHub Pages).";
+          }
+          showToast("GAGAL (" + res.status + (reason ? "/" + reason : "") + "): " + msg + hint, "error");
+        }
+      } catch (e) {
+        showToast("Gagal menghubungi Gemini: " + e.message, "error");
+      } finally {
+        if (btnTest) {
+          btnTest.disabled = false;
+          btnTest.innerHTML = '<i class="fa-solid fa-vial"></i> Tes API Key';
+        }
+      }
     }
 
     function showAiLoading(show, title = "", desc = "") {
