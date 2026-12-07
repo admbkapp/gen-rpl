@@ -1081,7 +1081,7 @@
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Gemini API Key</label>
-              <input type="password" id="cfg-gemini-key" placeholder="AIzaSy... / AQ..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input type="password" id="cfg-gemini-key" placeholder="AIzaSy... atau AQ.Ab8RN6..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div class="md:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-1">
               <span class="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1296,7 +1296,7 @@
     // =========================================================================
     const DEFAULT_SUPABASE_URL = "https://wovgnnhapdukcxffyddk.supabase.co";
     const DEFAULT_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ZPHAzPx_Oa6muhtEHBw5rQ_gXCEajU0";
-    const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6LHmBmfovcnvWIBHH2XuYrX-nHhfjNqzXjqJYnhoMQujA";
+    const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6KgEBm-PSM8apnoDdX6-zZGfh20D1jhothtP5jRP4M4-Q";
 
     let supabaseClient = null;
     let isSupabaseConnected = false;
@@ -2749,7 +2749,15 @@
         throw new Error("Gemini API Key belum diatur oleh Superadmin.");
       }
 
-      const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      // Model Gemini diperbarui: model lama (gemini-2.0-flash & gemini-2.5-flash)
+      // sudah deprecated (HTTP 404 "no longer available") dan diganti Google dengan
+      // generasi terbaru. Daftar di bawah diurutkan dari yang paling direkomendasikan.
+      const modelsToTry = [
+        "gemini-3.8-flash",          // Penerus resmi gemini-2.0-flash (default)
+        "gemini-3.5-flash-lite",     // Penerus resmi gemini-2.5-flash (cadangan ringan)
+        "gemini-2.5-flash",          // Fallback untuk API key lama yang masih mendapat akses legacy
+        "gemini-2.0-flash"           // Fallback ekstra untuk kompatibilitas mundur
+      ];
       const payload = {
         contents: [{ parts: [{ text: promptText }] }],
         generationConfig: {
@@ -2759,10 +2767,12 @@
       };
 
       let lastErrorMessage = "Gagal terhubung ke layanan Gemini AI.";
+      let lastErrorStatus = 0;
+      const seenErrors = new Set();
 
       for (const modelName of modelsToTry) {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
-        const delays = [800, 1600];
+        const delays = [600, 1200];
 
         for (let attempt = 0; attempt <= delays.length; attempt++) {
           try {
@@ -2781,10 +2791,31 @@
                 }
               } catch (_) {}
 
-              // Jika API Key ditolak (400/401/403), langsung lempar pesan spesifik tanpa perlu retry berulang
-              if (response.status === 400 || response.status === 401 || response.status === 403) {
-                throw new Error(`API Key ditolak (${apiErrDetail}). Pastikan menggunakan Gemini API Key dari Google AI Studio (format AIzaSy...).`);
+              lastErrorStatus = response.status;
+              lastErrorMessage = apiErrDetail;
+              seenErrors.add(`${response.status}:${apiErrDetail}`);
+
+              // 401 / 403 = API key salah/blokir -> berhenti langsung, tidak perlu coba model lain
+              if (response.status === 401 || response.status === 403) {
+                throw new Error(`API Key Gemini ditolak (HTTP ${response.status}: ${apiErrDetail}). Periksa kembali API Key pada panel Konfigurasi Superadmin.`);
               }
+
+              // 400 = bisa berupa "User location is not supported" atau request body salah.
+              // Untuk "location not supported" kita berhenti karena semua model akan gagal sama.
+              if (response.status === 400) {
+                if (/location is not supported|region|negara|lokasi/i.test(apiErrDetail)) {
+                  throw new Error("Lokasi pengguna tidak didukung oleh Gemini AI (" + apiErrDetail + "). Coba akses aplikasi dari jaringan/region yang didukung Google AI Studio.");
+                }
+                // 400 lain (mis. schema) -> lempar spesifik
+                throw new Error("Permintaan ditolak Gemini (HTTP 400): " + apiErrDetail);
+              }
+
+              // 404 = model tidak tersedia -> langsung lanjut ke model berikutnya tanpa retry
+              if (response.status === 404) {
+                break;
+              }
+
+              // 429 / 5xx -> retry dengan delay
               throw new Error(apiErrDetail);
             }
 
@@ -2796,15 +2827,26 @@
             return JSON.parse(cleanedJson);
           } catch (err) {
             lastErrorMessage = err.message || lastErrorMessage;
-            if (lastErrorMessage.includes("API Key ditolak")) {
+
+            // Hentikan total untuk error yang tidak akan sembuh walau ganti model
+            if (
+              lastErrorMessage.includes("API Key Gemini ditolak") ||
+              lastErrorMessage.includes("Lokasi pengguna tidak didukung") ||
+              lastErrorMessage.includes("Permintaan ditolak Gemini")
+            ) {
               throw err;
             }
+
             if (attempt === delays.length) break;
             await new Promise((r) => setTimeout(r, delays[attempt]));
           }
         }
       }
 
+      // Jika sampai di sini berarti semua model sudah dicoba dan gagal (umumnya 404/429/5xx)
+      if (lastErrorStatus === 404) {
+        throw new Error("Semua model Gemini yang dicoba sudah tidak tersedia (404). Perbarui daftar model di kode aplikasi.");
+      }
       throw new Error(lastErrorMessage);
     }
 
